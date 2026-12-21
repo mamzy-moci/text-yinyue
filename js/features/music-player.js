@@ -3729,6 +3729,7 @@ const m = findTrack(currentId);
 if (m) setWidgetCover(m);
 });
 }
+window.__openMusicSettings = openSettings;
 function bindWidget() {
 const playBtn = document.getElementById('mw-play');
 const prevBtn = document.getElementById('mw-prev');
