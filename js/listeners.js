@@ -1768,6 +1768,13 @@ if (_cancelEnvEl) _cancelEnvEl.addEventListener('click', () => {
             }
 
         }
+const musicToggle = document.getElementById('music-player-toggle');
+if (musicToggle) {
+    musicToggle.addEventListener('click', () => {
+        hideModal(DOMElements.advancedModal.modal);
+        if (typeof window.__openMusicSettings === 'function') window.__openMusicSettings();
+    });
+}
     const annToggleBtn = document.getElementById('ann-toggle-btn');
     const annFormWrapper = document.getElementById('ann-form-wrapper');
 
