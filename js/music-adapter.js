@@ -220,8 +220,8 @@
 
   // ========== 运行时标记 ==========
   window.__mochiDataReady = window.__mochiDataReady || true;
-  window.__mochiLoaded = window.__mochiLoaded || true;
-  window.__mochiErrLoaded = Array.isArray(window.__mochiErrLoaded) ? window.__mochiErrLoaded : [];
+window.__mochiLoaded = Array.isArray(window.__mochiLoaded) ? window.__mochiLoaded : [];
+window.__mochiErrLoaded = Array.isArray(window.__mochiErrLoaded) ? window.__mochiErrLoaded : [];
 
   // ========== 挂点：chat-main 的 addMessage / showModal / hideModal / cropImageToSquare ==========
   try {
