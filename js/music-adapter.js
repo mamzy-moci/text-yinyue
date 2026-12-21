@@ -1,0 +1,233 @@
+// chat-main/js/music-adapter.js
+// Mochi music-player.js 桥接层 —— 把 Mochi 独有函数映射到 chat-main 现有能力
+// 原则：只桥接，不改 music-player.js；所有点做防崩兜底
+(function () {
+  'use strict';
+
+  var PREFIX = 'CHAT_APP_V3_';
+
+  // ========== 工具：当前会话 ID ==========
+  function _sid() {
+    try {
+      return (typeof SESSION_ID !== 'undefined' && SESSION_ID) ||
+             (window.SESSION_ID) ||
+             (localStorage.getItem('current_session_id')) ||
+             'default';
+    } catch (e) { return 'default'; }
+  }
+
+  // ========== storeFor / activeStore（localforage 包装） ==========
+  function _lfKey(prefix) {
+    return PREFIX + _sid() + '_' + prefix;
+  }
+
+  window.storeFor = function (prefix) {
+    return {
+      get: function (k) {
+        return localforage.getItem(_lfKey(prefix) + '_' + k);
+      },
+      set: function (k, v) {
+        return localforage.setItem(_lfKey(prefix) + '_' + k, v);
+      },
+      remove: function (k) {
+        return localforage.removeItem(_lfKey(prefix) + '_' + k);
+      },
+      keys: function () {
+        return localforage.keys().then(function (all) {
+          var pre = _lfKey(prefix) + '_';
+          return all.filter(function (k) { return k.indexOf(pre) === 0; })
+                    .map(function (k) { return k.slice(pre.length); });
+        });
+      }
+    };
+  };
+
+  window.activeStore = function () {
+    return window.storeFor('music');
+  };
+
+  // ========== idb*（localforage 实现，能存 Blob） ==========
+  window.idbSet = function (key, val) {
+    return localforage.setItem(PREFIX + 'IDB_' + key, val);
+  };
+  window.idbGet = function (key) {
+    return localforage.getItem(PREFIX + 'IDB_' + key);
+  };
+  window.idbDelete = function (key) {
+    return localforage.removeItem(PREFIX + 'IDB_' + key);
+  };
+  window.idbGetAllKeys = function () {
+    return localforage.keys().then(function (all) {
+      var pre = PREFIX + 'IDB_';
+      return all.filter(function (k) { return k.indexOf(pre) === 0; })
+                .map(function (k) { return k.slice(pre.length); });
+    });
+  };
+  window.idbGetMany = function (keys) {
+    return Promise.all((keys || []).map(function (k) {
+      return window.idbGet(k);
+    }));
+  };
+
+  // ========== 弹窗：openModal / openTCPanel ==========
+  window.openModal = function (modalElement, focusElement) {
+    if (typeof window.showModal === 'function') return window.showModal(modalElement, focusElement || null);
+    if (modalElement && modalElement.style) modalElement.style.display = 'flex';
+  };
+
+  // openTCPanel(title, html) —— 自建动态 modal，复用 chat-main 的 modal 样式
+  window.openTCPanel = function (title, html, opts) {
+    opts = opts || {};
+    var id = opts.id || ('tc-panel-' + Date.now());
+    var old = document.getElementById(id);
+    if (old) { try { if (typeof window.hideModal === 'function') window.hideModal(old); } catch (e) {} old.remove(); }
+
+    var wrap = document.createElement('div');
+    wrap.id = id;
+    wrap.className = 'modal tc-panel-modal';
+    wrap.style.cssText = 'display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);';
+    wrap.innerHTML =
+      '<div class="modal-content" style="background:var(--secondary-bg,#fff);border-radius:20px;' +
+      'width:90%;max-width:420px;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,0.4);' +
+      'padding:18px;position:relative;">' +
+        '<div class="modal-title" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+          '<span style="font-weight:600;font-size:16px;">' + (title || '') + '</span>' +
+          '<button class="tc-panel-close" style="background:none;border:none;font-size:20px;cursor:pointer;color:inherit;">&times;</button>' +
+        '</div>' +
+        '<div class="tc-panel-body">' + (html || '') + '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var closeBtn = wrap.querySelector('.tc-panel-close');
+    if (closeBtn) closeBtn.onclick = function () {
+      if (typeof window.hideModal === 'function') window.hideModal(wrap);
+      setTimeout(function () { try { wrap.remove(); } catch (e) {} }, 320);
+    };
+    // 点背景关闭
+    wrap.addEventListener('click', function (e) {
+      if (e.target === wrap) {
+        if (typeof window.hideModal === 'function') window.hideModal(wrap);
+        setTimeout(function () { try { wrap.remove(); } catch (e) {} }, 320);
+      }
+    });
+
+    if (typeof window.showModal === 'function') {
+      window.showModal(wrap, null);
+    } else {
+      wrap.style.display = 'flex';
+    }
+    if (typeof opts.onReady === 'function') { try { opts.onReady(wrap); } catch (e) {} }
+    return wrap;
+  };
+
+  // ========== 消息：chatAddSystem / chatAddIn ==========
+  window.chatAddSystem = function (text, extra) {
+    try {
+      if (typeof window.addMessage === 'function') {
+        window.addMessage(Object.assign({ sender: 'system', text: String(text || ''), type: 'system' }, extra || {}));
+      } else if (typeof addMessage === 'function') {
+        addMessage(Object.assign({ sender: 'system', text: String(text || ''), type: 'system' }, extra || {}));
+      }
+    } catch (e) { console.warn('[music-adapter] chatAddSystem fail', e); }
+  };
+
+  window.chatAddIn = function (text, extra) {
+    try {
+      var msg = Object.assign({ sender: 'ta', text: String(text || ''), type: 'text' }, extra || {});
+      if (typeof window.addMessage === 'function') window.addMessage(msg);
+      else if (typeof addMessage === 'function') addMessage(msg);
+    } catch (e) { console.warn('[music-adapter] chatAddIn fail', e); }
+  };
+
+  // ========== taMusicSys / taMusicSay ==========
+  window.taMusicSys = function (text) { window.chatAddSystem(text); };
+  window.taMusicSay = function (text) { window.chatAddIn(text); };
+
+  // ========== 字卡池 ==========
+  window.getLibPool = function () {
+    try {
+      if (typeof customReplies !== 'undefined' && Array.isArray(customReplies)) return customReplies.slice();
+      if (window._customReplies && Array.isArray(window._customReplies)) return window._customReplies.slice();
+    } catch (e) {}
+    return [];
+  };
+
+  window.getInteractPool = function () { return window.getLibPool(); };
+
+  window.pickAskCardReply = function () {
+    var pool = window.getLibPool();
+    if (!pool.length) return '';
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+
+  // ========== 概率 / 兜底类：安全恒等 ==========
+  window.dcfGet = function () { return 100; };       // 默认卡不关闭
+  window.icProb = function (p) { return p; };        // 概率恒等
+  window.taFit = function (t) { return t; };         // 文本适配恒等
+  window.isDefaultCardOff = function () { return false; };
+  window.gateCardFallback = function (text) { return text; };
+
+  // ========== 联系人 / 通话 ==========
+  window.getContacts = function () {
+    // chat-main 无通讯录；返回空数组，music-player 里按「无联系人」分支走
+    return [];
+  };
+  window.musicHoldForCall = function () { return false; }; // 通话暂停音乐：先兜底 false
+
+  // ========== 文件选择 ==========
+  window.mochiFilePick = function (opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = opts.accept || 'audio/*,image/*';
+      if (opts.multiple) input.multiple = true;
+      input.style.display = 'none';
+      document.body.appendChild(input);
+      input.onchange = function () {
+        var files = input.files ? Array.prototype.slice.call(input.files) : [];
+        input.remove();
+        resolve(opts.multiple ? files : (files[0] || null));
+      };
+      input.click();
+    });
+  };
+  window.mochiFilePickDoor = window.mochiFilePick;
+  window.mochiFilePickGuard = window.mochiFilePick;
+  window.mochiFilePickLabel = function (text) { return text; };
+
+  // ========== 图片压缩 ==========
+  window.mochiImgIngest = function (file, maxSize) {
+    if (typeof window.cropImageToSquare === 'function') {
+      return window.cropImageToSquare(file, maxSize || 640);
+    }
+    return Promise.resolve('');
+  };
+
+  // ========== 悬浮窗位置存取 ==========
+  window.musicFloatGet = function () {
+    try { return JSON.parse(localStorage.getItem('musicFloatPos') || 'null'); } catch (e) { return null; }
+  };
+  window.musicFloatSet = function (pos) {
+    try { localStorage.setItem('musicFloatPos', JSON.stringify(pos || null)); } catch (e) {}
+  };
+
+  // ========== 设备 ==========
+  window.mochiDevice = {
+    isMobile: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || ''),
+    isIOS: /iPhone|iPad|iPod/i.test(navigator.userAgent || ''),
+  };
+
+  // ========== 运行时标记 ==========
+  window.__mochiDataReady = window.__mochiDataReady || true;
+  window.__mochiLoaded = window.__mochiLoaded || true;
+  window.__mochiErrLoaded = window.__mochiErrLoaded || true;
+
+  // ========== 挂点：chat-main 的 addMessage / showModal / hideModal / cropImageToSquare ==========
+  try {
+    if (typeof window.showModal === 'function') window.showModal = window.showModal;
+    if (typeof window.hideModal === 'function') window.hideModal = window.hideModal;
+  } catch (e) {}
+
+  console.log('[music-adapter] ready');
+})();
