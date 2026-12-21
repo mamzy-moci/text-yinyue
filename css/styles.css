@@ -1038,8 +1038,8 @@
             display: flex;
             padding: 4px 6px;
             opacity: 0;
-            /* --safe-shift 閻拷 JS 閸︺劌浼愰崗閿嬬埉韫囶偉鍒涢崚鏉跨潌楠炴洝绔熺紓妯绘閸斻劍鈧礁鍟撻崗銉礄鐟欙拷 _clampActionsToolbar閿涘绱�
-               閻€劏鍤滅€规矮绠熺仦鐐粹偓褍褰旈崝鐘衡偓灞肩瑝閺勵垳娲块幒銉︽暭 transform閿涘矁绻栭弽铚傜瑝娴兼俺绐℃稉瀣桨閻ㄥ嫬鑴婇崙鍝勫З閻㈢粯澧﹂弸锟� */
+            /* --safe-shift 閻拷 JS 閸︺劌浼愰崗閿嬬埉韫囶偉鍒涢崚鏉跨潌楠炴洝绔熺紓妯绘閸斻劍鈧礁鍟撻崗銉礄鐟欙拷 _clampActionsToolbar閿涘绱 
+               閻€劏鍤滅€规矮绠熺仦鐐粹偓褍褰旈崝鐘衡偓灞肩瑝閺勵垳娲块幒銉︽暭 transform閿涘矁绻栭弽铚傜瑝娴兼俺绐℃稉瀣桨閻ㄥ嫬鑴婇崙鍝勫З閻㈢粯澧﹂弸锟  */
             transform: translateY(5px) translateX(var(--safe-shift, 0px));
             transition: var(--transition);
             z-index: 2;
@@ -1057,16 +1057,16 @@
             right: 0;
         }
 
-        /* 濞戝牊浼呭鏃€鍦烘径鏍桨閸栧懍绔寸仦鍌欑瑝鐟佷礁鍨忛惃鍕啇閸ｎ煉绱�.message 閺堫剝闊╅張锟� overflow:hidden閿涘牏绮伴懛顏勭暰娑斿鐨靛▔锛勬瘖閼层倗鏁ら惃鍕剁礆閿涳拷
-           閸欏秴绨茬亸蹇旂垼缁涙儳顩ч弸婊嗗垱閸︼拷 .message 閸愬懘鍎撮妴浣稿嫉鐟曚焦甯伴崙鐑樼毜濞壜ょ珶缂傛﹫绱濇导姘愁潶鏉╂瑦娼憴鍕灟閸掑洦甯€閿涘本澧嶆禒銉ュ礋閻欘剙瀵樻稉鈧仦鍌樷偓锟� */
+        /* 濞戝牊浼呭鏃€鍦烘径鏍桨閸栧懍绔寸仦鍌欑瑝鐟佷礁鍨忛惃鍕啇閸ｎ煉绱 .message 閺堫剝闊╅張锟  overflow:hidden閿涘牏绮伴懛顏勭暰娑斿鐨靛▔锛勬瘖閼层倗鏁ら惃鍕剁礆閿涳拷
+           閸欏秴绨茬亸蹇旂垼缁涙儳顩ч弸婊嗗垱閸︼拷 .message 閸愬懘鍎撮妴浣稿嫉鐟曚焦甯伴崙鐑樼毜濞壜ょ珶缂傛﹫绱濇导姘愁潶鏉╂瑦娼憴鍕灟閸掑洦甯€閿涘本澧嶆禒銉ュ礋閻欘剙瀵樻稉鈧仦鍌樷偓锟  */
         .message-bubble-wrap {
             position: relative;
             display: inline-flex;
             max-width: 100%;
         }
-        /* 閸欏秴绨茬亸蹇旂垼缁涙拝绱版担宥囩枂鐠虹喓娼�"鏉╂瑦娼☉鍫熶紖閺勵垵鐨濋崣鎴犳畱"鐠у府绱濇稉宥堢閻偓"鐠嬩胶鍋ｉ惃鍕冀鎼达拷"鐠ф壋鈧柡鈧拷
+        /* 閸欏秴绨茬亸蹇旂垼缁涙拝绱版担宥囩枂鐠虹喓娼 "鏉╂瑦娼☉鍫熶紖閺勵垵鐨濋崣鎴犳畱"鐠у府绱濇稉宥堢閻偓"鐠嬩胶鍋ｉ惃鍕冀鎼达拷"鐠ф壋鈧柡鈧拷
            閻€劍鍩涢崣鎴犳畱濞戝牊浼呴崶鍝勭暰鐠愭潙婀锔跨瑓鐟欐帪绱濆锕侇潡閸欐垹娈戝☉鍫熶紖閸ュ搫鐣剧拹鏉戞躬閸欏厖绗呯憴鎺炵礉楠炴湹绗栧鈧鏃€鍦烘径鏍︽櫠婢舵碍甯规稉鈧悙鐧哥礉
-           闁灝鍘ら崡鈥虫躬濮樻梹鍦洪崘鍛櫠閹糕€茬秶閺傚洤鐡ч妴鍌氼啍鎼达箒绐￠惈鈧崘鍛啇閹炬垵绱戦敍鍫滅瑝閺勵垰娴愮€规艾娓鹃悙鐧哥礆閿涘本娅橀柅锟� emoji 閸滃矂顤侀弬鍥х摟闁垝绗夋导姘愁潶鐟佷焦甯€閵嗭拷 */
+           闁灝鍘ら崡鈥虫躬濮樻梹鍦洪崘鍛櫠閹糕€茬秶閺傚洤鐡ч妴鍌氼啍鎼达箒绐￠惈鈧崘鍛啇閹炬垵绱戦敍鍫滅瑝閺勵垰娴愮€规艾娓鹃悙鐧哥礆閿涘本娅橀柅锟  emoji 閸滃矂顤侀弬鍥х摟闁垝绗夋导姘愁潶鐟佷焦甯€閵嗭拷 */
         .message-reaction-badge {
             position: absolute;
             bottom: -9px;
@@ -1079,8 +1079,8 @@
             font-size: 14px;
             line-height: 1.3;
             /* 閸楀﹪鈧繑妲戝В娑氬箵閻犲啫绨抽敍宀冣偓灞肩瑝閺勵垰鐤勮箛鍐閸фせ鈧柡鈧梻鏁ら幋閿嬪床娴滃棗顥嗙痪鍝ヨ閼冲本娅欓弮鏈电瑝娴兼碍妯夊妤€绶㈢粣浣稿帎閿涳拷
-               color-mix 閻╁瓨甯撮崷銊у箛閺堝娈� --secondary-bg 娑撳﹤浠涢柅蹇旀鎼达附璐╅崥鍫礉濞村懓澹�/濞ｈ精澹婂Ο鈥崇础閸掑洦宕查弮鍫曨杹閼硅弓绱伴懛顏勫З鐠虹喓娼冮幑顫礉
-               娑撳秶鏁ゆ０婵嗩樆缂佸瓨濮㈡稉鈧總锟� rgb 閸掑棝鍣洪崣姗€鍣� */
+               color-mix 閻╁瓨甯撮崷銊у箛閺堝娈  --secondary-bg 娑撳﹤浠涢柅蹇旀鎼达附璐╅崥鍫礉濞村懓澹 /濞ｈ精澹婂Ο鈥崇础閸掑洦宕查弮鍫曨杹閼硅弓绱伴懛顏勫З鐠虹喓娼冮幑顫礉
+               娑撳秶鏁ゆ０婵嗩樆缂佸瓨濮㈡稉鈧總锟  rgb 閸掑棝鍣洪崣姗€鍣  */
             background-color: color-mix(in srgb, var(--secondary-bg) 62%, transparent);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
@@ -1089,20 +1089,20 @@
             z-index: 1;
             cursor: pointer;
         }
-        /* 缁撅拷 emoji閿涘牅绗夐崥顐ｅ閸欙拷/鐎涙鐦濇潻娆庣昂妫版粍鏋冪€涙澹掑浣哥摟缁楋讣绱氶悽銊ユ妇瑜般垹绨抽敍宀勵杹閺傚洤鐡�/閼奉亜鐣炬稊澶嬪閹恒儴銆冮幆锟�
-           鏉╂ɑ妲搁悽銊ょ瑐闂堛垽鍋呯粔宥堝厡閸ュ﹤鑸伴垾鏂衡偓鏂挎妇瑜般垹绨崇€逛粙鐝崘娆愵劥閵嗕椒绗夐梾蹇撳敶鐎硅鎷哄鈧敍灞惧娴犮儱褰х紒娆戞埂閻ㄥ嫬褰ч張澶夌娑撱倓閲滅€涙顑侀惃锟�
-           emoji 閻㈩煉绱辨０婊勬瀮鐎涙娅橀柆宥嗙槷鏉堝啴鏆遍敍宀€鈥栨總妤€娓捐ぐ顫窗閹跺﹤鍞寸€硅灏嬮崣妯鸿埌閿涘本澧嶆禒銉ф埛缂侇叀铔嬮懗璺烘抄瑜般垼鍤滈柅鍌氱安鐎硅棄瀹� */
+        /* 缁撅拷 emoji閿涘牅绗夐崥顐ｅ閸欙拷/鐎涙鐦濇潻娆庣昂妫版粍鏋冪€涙澹掑浣哥摟缁楋讣绱氶悽銊ユ妇瑜般垹绨抽敍宀勵杹閺傚洤鐡 /閼奉亜鐣炬稊澶嬪閹恒儴銆冮幆锟 
+           鏉╂ɑ妲搁悽銊ょ瑐闂堛垽鍋呯粔宥堝厡閸ュ﹤鑸伴垾鏂衡偓鏂挎妇瑜般垹绨崇€逛粙鐝崘娆愵劥閵嗕椒绗夐梾蹇撳敶鐎硅鎷哄鈧敍灞惧娴犮儱褰х紒娆戞埂閻ㄥ嫬褰ч張澶夌娑撱倓閲滅€涙顑侀惃锟 
+           emoji 閻㈩煉绱辨０婊勬瀮鐎涙娅橀柆宥嗙槷鏉堝啴鏆遍敍宀€鈥栨總妤€娓捐ぐ顫窗閹跺﹤鍞寸€硅灏嬮崣妯鸿埌閿涘本澧嶆禒銉ф埛缂侇叀铔嬮懗璺烘抄瑜般垼鍤滈柅鍌氱安鐎硅棄瀹  */
         .message-reaction-badge.reaction-badge-emoji {
             width: 26px;
             height: 26px;
             padding: 0;
             border-radius: 50%;
             font-size: 15px;
-            /* 鍦嗗舰 emoji 搴曟洿閫忔槑涓€鐐癸紙鍘熸潵鏄� 62%锛� */
+            /* 鍦嗗舰 emoji 搴曟洿閫忔槑涓€鐐癸紙鍘熸潵鏄  62%锛  */
             background-color: color-mix(in srgb, var(--secondary-bg) 35%, transparent);
         }
-        /* 閻愮懓鍤悜顓炲隘濮ｆ棁鍊濋惇鑲╂箙閸掓壆娈戦懗璺烘抄閼煎啫娲块崘宥呫亣娑撯偓閸﹀牞绱欏鈧径鏍ㄥ⒖6px閿涘绱濇潻娆愮壉閹靛瀵氶悙鍦畱閺冭泛鈧瑥鎳℃稉顓犲芳閺囨挳鐝敍锟�
-           娑撳秴顔愰弰鎾虫礈娑撳搫妯婃稉鈧悙鍦仯鐏忚鲸绱￠悙鐟板煂娑撳娼伴惃鍕毜濞夆槄绱欑拠顓㈢叾閺夛拷/缁俱垹瀵�/閸ュ墽澧�/鐞涖劍鍎忛崠鍜冪礆娑擄拷 */
+        /* 閻愮懓鍤悜顓炲隘濮ｆ棁鍊濋惇鑲╂箙閸掓壆娈戦懗璺烘抄閼煎啫娲块崘宥呫亣娑撯偓閸﹀牞绱欏鈧径鏍ㄥ⒖6px閿涘绱濇潻娆愮壉閹靛瀵氶悙鍦畱閺冭泛鈧瑥鎳℃稉顓犲芳閺囨挳鐝敍锟 
+           娑撳秴顔愰弰鎾虫礈娑撳搫妯婃稉鈧悙鍦仯鐏忚鲸绱￠悙鐟板煂娑撳娼伴惃鍕毜濞夆槄绱欑拠顓㈢叾閺夛拷/缁俱垹瀵 /閸ュ墽澧 /鐞涖劍鍎忛崠鍜冪礆娑擄拷 */
         .message-reaction-badge::before {
             content: '';
             position: absolute;
@@ -1110,8 +1110,8 @@
         }
         /* 娑撳秴鍟€閻拷"娑撯偓閺壜ょ珶鐠愬娼冪憴鎺嬧偓浣哥窔閸欙缚绔存潏褰掓毐"閻ㄥ嫭鏌熷蹇ョ礄閸愬懎顔愰梹澶哥啊娴兼碍鏆ｆ稉顏勭窔娑撯偓娓氀勭拨閸戝搫鐫嗛獮鏇礆閿涳拷
            閺€瑙勫灇鐠佲晜鐖ｇ粵鍓ф畱娑擃厼绺鹃悙瑙勵劀婵傝棄宕遍崷銊︾毜濞夛紕娈戝锔跨瑓鐟欙拷/閸欏厖绗呯憴鎺炵礉閸愬懎顔愰崣姗€鏆遍惃鍕閸婃瑦妲告稉銈堢珶鐎靛湱袨閸︽澘绶氭径鏍ㄥ⒖閿涳拷
-           濠с垹鍤仦蹇撶閻ㄥ嫭顩ч悳鍥х毈娴滃棗绶㈡径姘モ偓锟�--badge-safe-shift 閺勶拷 JS 閸︺劍鐎粩顖涘剰閸愬吀绗呴敍鍫ｃ€冮幆鍛拱闊偄姘ㄥ鍫ユ毐閿涳拷
-           闁插繐鍤弶銉ㄧ箷閺勵垯绱扮搾鍛毉鐏炲繐绠烽弮璁圭礉閸愬秹顤傛径鏍т粵閻ㄥ嫪绔村▎锛勭眰閸嬪骏绱濈憴锟� _clampReactionBadges */
+           濠с垹鍤仦蹇撶閻ㄥ嫭顩ч悳鍥х毈娴滃棗绶㈡径姘モ偓锟 --badge-safe-shift 閺勶拷 JS 閸︺劍鐎粩顖涘剰閸愬吀绗呴敍鍫ｃ€冮幆鍛拱闊偄姘ㄥ鍫ユ毐閿涳拷
+           闁插繐鍤弶銉ㄧ箷閺勵垯绱扮搾鍛毉鐏炲繐绠烽弮璁圭礉閸愬秹顤傛径鏍т粵閻ㄥ嫪绔村▎锛勭眰閸嬪骏绱濈憴锟  _clampReactionBadges */
         .message-wrapper.sent .message-reaction-badge {
             left: 0;
             transform: translateX(calc(-50% + var(--badge-safe-shift, 0px)));
@@ -1121,8 +1121,8 @@
             transform: translateX(calc(50% + var(--badge-safe-shift, 0px)));
         }
 
-        /* 闂€鎸庡瘻闂堛垺婢橀敍姘鐞涘苯娴愮€癸拷 8 娑擃亝鐗哥€涙劧绱�7娑擃亜鐖堕悽銊ュ冀鎼达拷 + 娑撯偓娑擄拷"+"閿涘鈧倻鍋�"+"娑斿鎮楅崝鐘辩瑐
-           .reaction-picker-popup-expanded閿涘苯褰夐幋鎰讲濠婃艾濮╅惃鍕暚閺佺銆冮幆鍛般€冮敍鍫濇儓"閺堚偓鏉╂垳濞囬悽銊⑩偓婵嗗瀻缂佸嫸绱氶敍锟�
+        /* 闂€鎸庡瘻闂堛垺婢橀敍姘鐞涘苯娴愮€癸拷 8 娑擃亝鐗哥€涙劧绱 7娑擃亜鐖堕悽銊ュ冀鎼达拷 + 娑撯偓娑擄拷"+"閿涘鈧倻鍋 "+"娑斿鎮楅崝鐘辩瑐
+           .reaction-picker-popup-expanded閿涘苯褰夐幋鎰讲濠婃艾濮╅惃鍕暚閺佺銆冮幆鍛般€冮敍鍫濇儓"閺堚偓鏉╂垳濞囬悽銊⑩偓婵嗗瀻缂佸嫸绱氶敍锟 
            閺嶇厧鐡欐径褍鐨妴浣圭槨鐞涘奔閲滈弫浼村厴娑撳秴褰夐敍灞藉涧閺勵垰鍞寸€圭懓褰夋径姘モ偓渚€娼伴弶鍨綁妤傦拷 */
         .reaction-picker-popup {
             position: fixed;
@@ -1164,7 +1164,7 @@
             padding: 6px 2px 2px;
         }
 
-        /* 濠娾€崇潌妞嬫ǹ銆冮幆鍛櫏閺嬫粣绱板鏃傛倖/缁€鑹板С/閻戠喕濮虫稉澶岊潚妞嬪孩鐗搁敍宀勬閺堢儤濞婃稉鈧粔宥嗘尡閺€鎾呯幢缁绢垰鐫嶇粈鐑樿癁鐏炲偊绱濇稉宥嗗閹搭亞鍋ｉ崙锟� */
+        /* 濠娾€崇潌妞嬫ǹ銆冮幆鍛櫏閺嬫粣绱板鏃傛倖/缁€鑹板С/閻戠喕濮虫稉澶岊潚妞嬪孩鐗搁敍宀勬閺堢儤濞婃稉鈧粔宥嗘尡閺€鎾呯幢缁绢垰鐫嶇粈鐑樿癁鐏炲偊绱濇稉宥嗗閹搭亞鍋ｉ崙锟  */
         .reaction-burst-container {
             position: fixed;
             inset: 0;
@@ -1181,7 +1181,7 @@
             will-change: transform, opacity;
         }
 
-        /* 閳ユ柡鈧拷 濮樻梻鎮嗛敍姘€惄缈犵瑐閸楀洨鏁ら妴灞筋樆鐏炲倶鈧稄绱濋崠鈧柅鐔风窔娑撳﹨铔嬮敍鍧檌near閿涘奔绗夐弰锟� ease-in閿涘绱濇稉宥勭窗閸戣櫣骞囪箛钘夋彥韫囪姤鍙冮惃鍕粻妞ゆ寧鍔� 閳ユ柡鈧拷 */
+        /* 閳ユ柡鈧拷 濮樻梻鎮嗛敍姘€惄缈犵瑐閸楀洨鏁ら妴灞筋樆鐏炲倶鈧稄绱濋崠鈧柅鐔风窔娑撳﹨铔嬮敍鍧檌near閿涘奔绗夐弰锟  ease-in閿涘绱濇稉宥勭窗閸戣櫣骞囪箛钘夋彥韫囪姤鍙冮惃鍕粻妞ゆ寧鍔  閳ユ柡鈧拷 */
         .reaction-burst-balloon {
             bottom: -10vh;
             animation-name: reaction-burst-rise;
@@ -1204,7 +1204,7 @@
             }
         }
         /* 瀹革箑褰搁幗鍥ㄦ啘閸楁洜瀚弨鎯ф躬閵嗗苯鍞寸仦鍌樷偓宥勭娑擃亞瀚粩瀣畱閸斻劎鏁炬稉濠忕礉閻拷 ease-in-out + 瀵邦亞骞嗛幘顓熸杹閿涳拷
-           閹藉棗鍩屾稉銈囶伂娴兼俺鍤滈悞璺哄櫤闁喎鍟€閹舵ǹ绻戦敍灞芥皑鐠虹喖鎸撻幗鍡曠閺嶇兘銆庡⿰鎴礉娑撳秳绱伴崙铏瑰箛"閸椻€茬娑撳鍟€缂佈呯敾"閻ㄥ嫭鍔呯憴澶堚偓锟�
+           閹藉棗鍩屾稉銈囶伂娴兼俺鍤滈悞璺哄櫤闁喎鍟€閹舵ǹ绻戦敍灞芥皑鐠虹喖鎸撻幗鍡曠閺嶇兘銆庡⿰鎴礉娑撳秳绱伴崙铏瑰箛"閸椻€茬娑撳鍟€缂佈呯敾"閻ㄥ嫭鍔呯憴澶堚偓锟 
            鏉╂瑤绔寸仦鍌氬З閻㈡槒濡總蹇氱婢舵牕鐪伴惃鍕瑐閸楀洤濮╅悽缁樻Ц閸氬嫯鍤滈悪顒傜彌閻ㄥ嫸绱濇稉銈堢珶閸掔粯鍓伴柨娆忕磻閿涘瞼婀呯挧閿嬫降閹靛秳绗夋导姘剼閸︺劌鎮撴稉鈧弮鍫曟？閻愰€涚鐠э拷"妞わ拷"娑撯偓娑撳鈧拷 */
         .reaction-burst-emoji {
             display: inline-block;
@@ -1219,8 +1219,8 @@
             75% { transform: translateX(calc(var(--burst-wobble) * -1)); }
             100% { transform: translateX(0); }
         }
-        /* 妫版粍鏋冪€涙鐨甸悶鍐х瑩閻㈩煉绱版總妞剧鐏炲倽绐″☉鍫熶紖閸欏秴绨茬亸蹇旂垼缁涙儳鎮撳▎鍓ф畱濮ｆ稓骞撻悹鍐厡閸ュ﹤绨抽敍瀹瞐dding 閻拷 em 閼板奔绗夐弰锟�
-           閸ュ搫鐣� px閿涘苯绨抽惃鍕啍妤傛ü绱扮捄鐔烘絻閺傚洤鐡ч崘鍛啇閸滃苯缍嬮崜宥呯摟閸欑柉鍤滈柅鍌氱安閹炬垵绱戦敍灞肩瑝娴兼艾鍤悳鐗堟瀮鐎涙顫﹂幐銈呭綁瑜般垺鍨ㄩ懓鍛俺婢额亜鐨憗鍛瑝娑撳娈戦幆鍛枌 */
+        /* 妫版粍鏋冪€涙鐨甸悶鍐х瑩閻㈩煉绱版總妞剧鐏炲倽绐″☉鍫熶紖閸欏秴绨茬亸蹇旂垼缁涙儳鎮撳▎鍓ф畱濮ｆ稓骞撻悹鍐厡閸ュ﹤绨抽敍瀹瞐dding 閻拷 em 閼板奔绗夐弰锟 
+           閸ュ搫鐣  px閿涘苯绨抽惃鍕啍妤傛ü绱扮捄鐔烘絻閺傚洤鐡ч崘鍛啇閸滃苯缍嬮崜宥呯摟閸欑柉鍤滈柅鍌氱安閹炬垵绱戦敍灞肩瑝娴兼艾鍤悳鐗堟瀮鐎涙顫﹂幐銈呭綁瑜般垺鍨ㄩ懓鍛俺婢额亜鐨憗鍛瑝娑撳娈戦幆鍛枌 */
         .reaction-burst-emoji-kaomoji {
             padding: 0.28em 0.65em;
             border-radius: 999px;
@@ -2648,7 +2648,7 @@
         }
         .env-letter-delete-btn:hover { color: #ff4757; opacity: 1; }
         .env-letter-item.reply .env-letter-status::before {
-            content: '瀹告彃娲栨穱锟�';
+            content: '瀹告彃娲栨穱锟 ';
             font-size: 9px; color: #6BCB77; border: 1px solid #6BCB77;
             border-radius: 4px; padding: 1px 5px; letter-spacing: 0.5px;
             margin-right: 4px;
@@ -5529,11 +5529,11 @@
             display: none;
         }
 
-        /* "閹兼粎鍌�"鏉╂瑤閲渢ab閿涳拷#search-panel閿涘绠ｉ崜宥嗙梾闁板秴鍩岀捄锟�"缂佺喕顓�"tab閿涳拷#stats-content閿涘绔撮弽椋庢畱
+        /* "閹兼粎鍌 "鏉╂瑤閲渢ab閿涳拷#search-panel閿涘绠ｉ崜宥嗙梾闁板秴鍩岀捄锟 "缂佺喕顓 "tab閿涳拷#stats-content閿涘绔撮弽椋庢畱
            flex:1+overflow-y:auto婢跺嫮鎮婇敍灞筋嚤閼锋潙鐣犻惃鍕彯鎼达妇鐣绘稉宥呭櫙閿涘本鎷洪悥鍡曠啊.modal-content閻拷
-           max-height:85vh+overflow:hidden鏉╂瑤閲滈弫缈犵秼鐢啫鐪敍灞界俺闁拷"鏉╂柨娲�/閸忔娊妫�"閹稿鎸抽惃鍕暰娴ｅ秷绐￠惈鈧稊杈ㄥ竴閵嗭拷
-           閻╂牕婀崘鍛啇娑擃參妫块妴鍌濈箹闁插矁顔€#search-panel娑旂喎寮稉宸塴ex鐢啫鐪妴浣藉殰瀹稿崬鍞撮柈銊︾泊閸旑煉绱�
-           鐠猴拷#stats-content閻€劎娈戦弰顖氭倱娑撯偓婵傛鍟撳▔鏇礉娣囨繃瀵旀稉鈧懛锟� */
+           max-height:85vh+overflow:hidden鏉╂瑤閲滈弫缈犵秼鐢啫鐪敍灞界俺闁拷"鏉╂柨娲 /閸忔娊妫 "閹稿鎸抽惃鍕暰娴ｅ秷绐￠惈鈧稊杈ㄥ竴閵嗭拷
+           閻╂牕婀崘鍛啇娑擃參妫块妴鍌濈箹闁插矁顔€#search-panel娑旂喎寮稉宸塴ex鐢啫鐪妴浣藉殰瀹稿崬鍞撮柈銊︾泊閸旑煉绱 
+           鐠猴拷#stats-content閻€劎娈戦弰顖氭倱娑撯偓婵傛鍟撳▔鏇礉娣囨繃瀵旀稉鈧懛锟  */
         #search-panel {
             flex: 1;
             min-height: 0;
@@ -5640,7 +5640,7 @@
         }
 
         .ann-header-card::before {
-    content: '閴傘倧绗�';
+    content: '閴傘倧绗 ';
     position: absolute;
     font-size: 80px;
     right: -10px;
@@ -6487,159 +6487,7 @@
         .anniversary-type-btn:hover {
             transform: translateY(-2px);
         }
-        .player-container {
-            position: fixed;
-            top: 100px;
-            left: 20px;
-            width: 300px;
-            height: 148px;
-            background: rgba(var(--secondary-bg-rgb), 0.9);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 28px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 1px 0 rgba(255,255,255,0.06) inset;
-            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-            height 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-            border-radius 0.4s ease,
-            opacity 0.3s ease, visibility 0.3s ease;
-            z-index: 1550; /* 闂団偓妤傛ü绨� #couple-space-page(1500)閿涘苯鎯侀崚娆愬ⅵ瀵偓閹懍鑽嗙粚娲？閸氬孩鎸遍弨鎯ф珤娴兼俺顫﹂惄鏍︾秶 */
-            overflow: hidden;
-            cursor: grab;
-            border: 1px solid rgba(var(--accent-color-rgb), 0.12);
-            display: none;
-            touch-action: none;
-        }
 
-        .player-container.visible {
-            display: block;
-        }
-
-        .player-container:active {
-            cursor: grabbing;
-        }
-
-        .player-container.collapsed {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            padding: 0;
-            border-color: rgba(var(--accent-color-rgb), 0.25);
-            box-shadow: 0 4px 20px rgba(var(--accent-color-rgb), 0.2), 0 1px 0 rgba(255,255,255,0.06) inset;
-        }
-
-        .full-view {
-            opacity: 1;
-            transform: translateY(0);
-            transition: all 0.3s ease 0.1s;
-            padding: 15px 20px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .player-container.collapsed .full-view {
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(-20px);
-            position: absolute;
-        }
-
-        .mini-view {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .player-container.collapsed .mini-view {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-
-        .vinyl-record {
-            width: 44px;
-            height: 44px;
-            background-color: #1a1a1a;
-
-            border-radius: 50%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
-            animation: spin 4s linear infinite;
-            animation-play-state: paused;
-
-            border: 2.5px solid rgba(var(--accent-color-rgb), 0.5);
-
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            transition: border-color 0.5s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-        }
-        .vinyl-record.has-cover {
-            background-color: transparent;
-        }
-
-
-        .player-container.collapsed.playing .vinyl-record {
-            animation-play-state: running;
-        }
-        @keyframes spin {
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-
-        .vinyl-record::after {
-            content: '';
-            width: 10px;
-            height: 10px;
-            background: var(--accent-color);
-
-            border-radius: 50%;
-            position: absolute;
-            z-index: 1;
-            transition: background-color 0.5s ease;
-        }
-
-
-        .vinyl-record svg {
-            width: 14px;
-            height: 14px;
-            fill: var(--accent-color);
-
-            z-index: 2;
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
-        .mini-view:hover .vinyl-record svg {
-            opacity: 1;
-        }
-
-
-        .vinyl-record.has-cover::after {
-            display: none !important;
-            width: 0;
-            height: 0;
-            opacity: 0;
-        }
-
-
-        .vinyl-record.has-cover svg {
-            display: none !important;
-        }
 
 
         #upload-cover-btn:hover {
@@ -10555,7 +10403,7 @@
             }
         }
 
-        /* 鐡掑懐鐛庣仦蹇ョ礄閳拷360px閿涘绱扮€涙ê鍋嶉悽銊╁櫤娑撳鐗搁弨閫涜礋閼奉亜濮╅幑銏ｎ攽閹烘帒鍨� */
+        /* 鐡掑懐鐛庣仦蹇ョ礄閳拷360px閿涘绱扮€涙ê鍋嶉悽銊╁櫤娑撳鐗搁弨閫涜礋閼奉亜濮╅幑銏ｎ攽閹烘帒鍨  */
         @media (max-width: 360px) {
             .dm-stats-grid {
                 grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
@@ -11017,17 +10865,17 @@
         }
 
 /* 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓
-   妫ｆ牠銆夐弨褰掆偓锟� 璺� 缁楊兛绔村銉窗闂呮劘妫屾稉宥夋付鐟曚胶娈戦崝鐔诲厴閸忋儱褰涢敍鍫滃敩閻椒绻氶悾娆欑礆
+   妫ｆ牠銆夐弨褰掆偓锟  璺  缁楊兛绔村銉窗闂呮劘妫屾稉宥夋付鐟曚胶娈戦崝鐔诲厴閸忋儱褰涢敍鍫滃敩閻椒绻氶悾娆欑礆
    閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 */
 
-/* 妞ゅ爼鍎撮弽蹇ョ窗闂呮劘妫屾导姘崇樈缁狅紕鎮� + 缂囥倛浜扮拋鍓х枂 + 閺勭厧顧侀崚鍥ㄥ床閿涘牆鍑￠弨閫涜礋鐠虹喖娈㈢化鑽ょ埠閿涳拷*/
+/* 妞ゅ爼鍎撮弽蹇ョ窗闂呮劘妫屾导姘崇樈缁狅紕鎮  + 缂囥倛浜扮拋鍓х枂 + 閺勭厧顧侀崚鍥ㄥ床閿涘牆鍑￠弨閫涜礋鐠虹喖娈㈢化鑽ょ埠閿涳拷*/
 #session-manager-btn,
 #group-chat-btn,
 #theme-toggle {
     display: none !important;
 }
 
-/* 妞ゅ爼鍎撮弽蹇斿瘻闁筋噣銆庢惔蹇ョ窗娣囷紕顔� 璺� 闂勵亙鍗� 璺� 閸忣剙鎲� 璺� 閹懍鑽嗙粚娲？ 璺� 鐠佸墽鐤� */
+/* 妞ゅ爼鍎撮弽蹇斿瘻闁筋噣銆庢惔蹇ョ窗娣囷紕顔  璺  闂勵亙鍗  璺  閸忣剙鎲  璺  閹懍鑽嗙粚娲？ 璺  鐠佸墽鐤  */
 .header-actions { display: flex; }
 #envelope-header-btn  { order: 1; }
 #companion-btn        { order: 2; }
@@ -11035,28 +10883,28 @@
 #moments-header-btn   { order: 4; }
 #settings-btn         { order: 5; }
 
-/* 鎼存洟鍎存潏鎾冲弳閸栫尨绱伴梾鎰閹靛綊鍣洪崣鎴︹偓浣碘偓浣稿絺闁焦瀵滈柦顕嗙礄鐠佲晛顕弬鍦埛缂侇叀顕╁鍙夋暭娑撶儤妯夌粈鐚寸礉鐟欎椒绗呴弬锟�"缁楊兛绗佸锟�"閿涳拷 */
+/* 鎼存洟鍎存潏鎾冲弳閸栫尨绱伴梾鎰閹靛綊鍣洪崣鎴︹偓浣碘偓浣稿絺闁焦瀵滈柦顕嗙礄鐠佲晛顕弬鍦埛缂侇叀顕╁鍙夋暭娑撶儤妯夌粈鐚寸礉鐟欎椒绗呴弬锟 "缁楊兛绗佸锟 "閿涳拷 */
 #batch-btn,
 #send-btn,
-/* 娑旂喖娈ｉ挊锟�"鐏炴洖绱�"濡€崇础闁插瞼娈戦幍褰掑櫤閹稿鎸� */
+/* 娑旂喖娈ｉ挊锟 "鐏炴洖绱 "濡€崇础闁插瞼娈戦幍褰掑櫤閹稿鎸  */
 #batch-btn-extra {
     display: none !important;
 }
 
-/* 鐞涖劍鍎忛幐澶愭尦闁插矉绱伴梾鎰"鐎佃鏌�"tab 閸滐拷"閹峰秳绔撮幏锟�"tab閿涘牆顕弬纭呫€冮幆鍛瑝閸︺劎鏁ら幋閿嬪付閸掓儼瀵栭崶杈剧礉閹峰秳绔撮幏宥嗘暭閻€劎鍋ｆ径鏉戝剼鐟欙箑褰傞敍锟�*/
+/* 鐞涖劍鍎忛幐澶愭尦闁插矉绱伴梾鎰"鐎佃鏌 "tab 閸滐拷"閹峰秳绔撮幏锟 "tab閿涘牆顕弬纭呫€冮幆鍛瑝閸︺劎鏁ら幋閿嬪付閸掓儼瀵栭崶杈剧礉閹峰秳绔撮幏宥嗘暭閻€劎鍋ｆ径鏉戝剼鐟欙箑褰傞敍锟 */
 .combo-tab-btn[data-tab="partner-sticker"],
 .combo-tab-btn[data-tab="poke"] {
     display: none !important;
 }
 
 /* 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓
-   妫ｆ牠銆夐弨褰掆偓锟� 璺� 缁楊兛绨╁銉窗鐠囶參鐓� + 閸旂姴褰块懣婊冨礋 + 閹峰秶鍙庡鍦崶
+   妫ｆ牠銆夐弨褰掆偓锟  璺  缁楊兛绨╁銉窗鐠囶參鐓  + 閸旂姴褰块懣婊冨礋 + 閹峰秶鍙庡鍦崶
    閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 */
 
-/* 鏉堟挸鍙嗛崠楦款潒鐟欏鍣搁幒鎺炵礄閻拷 flex order閿涘奔绗夐弨锟� DOM 妞ゅ搫绨敍锟�
-   閻╊喗鐖ｇ敮鍐ㄧ湰閿涙瓟棣冩懘鐟欏棝顣堕柅姘崇樈] [鏉堟挸鍙嗗鍝� [棣冩鐞涖劍鍎廬 [棣冩煠閸ュ墽澧朷 [棣冩尠鐠佲晛顕弬鍦埛缂侇叀顕
-   閺堚偓閸氬簼绔存稉锟�"缂佈呯敾鐠囷拷"閹稿鎸崇€圭偤妾弰锟� .input-buttons 鐎圭懓娅掗柌灞芥暜娑撯偓鏉╂ɑ妯夌粈铏规畱閹稿鎸�
-   閿涘牊澹掗柌蹇撳絺闁拷/閸欐垿鈧焦瀵滈柦顔煎嚒閸︺劋绗傞棃銏ゆ閽樺骏绱氶敍灞筋啇閸ｃ劍鏆ｆ担锟� order:5 閹烘帒婀張鈧崣瀹犵珶 */
+/* 鏉堟挸鍙嗛崠楦款潒鐟欏鍣搁幒鎺炵礄閻拷 flex order閿涘奔绗夐弨锟  DOM 妞ゅ搫绨敍锟 
+   閻╊喗鐖ｇ敮鍐ㄧ湰閿涙瓟棣冩懘鐟欏棝顣堕柅姘崇樈] [鏉堟挸鍙嗗鍝  [棣冩鐞涖劍鍎廬 [棣冩煠閸ュ墽澧朷 [棣冩尠鐠佲晛顕弬鍦埛缂侇叀顕
+   閺堚偓閸氬簼绔存稉锟 "缂佈呯敾鐠囷拷"閹稿鎸崇€圭偤妾弰锟  .input-buttons 鐎圭懓娅掗柌灞芥暜娑撯偓鏉╂ɑ妯夌粈铏规畱閹稿鎸 
+   閿涘牊澹掗柌蹇撳絺闁拷/閸欐垿鈧焦瀵滈柦顔煎嚒閸︺劋绗傞棃銏ゆ閽樺骏绱氶敍灞筋啇閸ｃ劍鏆ｆ担锟  order:5 閹烘帒婀張鈧崣瀹犵珶 */
 #videocall-btn   { order: 1; }
 .message-input   { order: 2; }
 #combo-btn       { order: 3; }
@@ -11072,7 +10920,7 @@
     color: var(--text-primary);
 }
 
-/* 鐟欏棝顣堕柅姘崇樈閹稿鎸� 閳ユ柡鈧拷 鐠虹喎鍙炬禒鏍ㄥ瘻闁筋喕绔撮懛瀵告畱閻忔澘绨抽悘锟� icon */
+/* 鐟欏棝顣堕柅姘崇樈閹稿鎸  閳ユ柡鈧拷 鐠虹喎鍙炬禒鏍ㄥ瘻闁筋喕绔撮懛瀵告畱閻忔澘绨抽悘锟  icon */
 #videocall-btn {
     background-color: var(--toolbar-btn-bg, var(--message-received-bg));
     color: var(--toolbar-btn-color, var(--text-secondary));
@@ -11081,7 +10929,7 @@
     color: var(--text-primary);
 }
 
-/* 闂呮劘妫屾い鍦窗閸愬懐鐤嗛惃鍕潒妫版垿鈧俺鐦藉ù顔煎З閹稿鎸抽敍鍫熷灉娴狀剙婀潏鎾冲弳閸栫儤婀侀懛顏勭箒閻ㄥ嫯顫嬫０鎴︹偓姘崇樈閹稿鎸抽敍锟�*/
+/* 闂呮劘妫屾い鍦窗閸愬懐鐤嗛惃鍕潒妫版垿鈧俺鐦藉ù顔煎З閹稿鎸抽敍鍫熷灉娴狀剙婀潏鎾冲弳閸栫儤婀侀懛顏勭箒閻ㄥ嫯顫嬫０鎴︹偓姘崇樈閹稿鎸抽敍锟 */
 #collapsed-call-btn,
 #call-toolbar-btn {
     display: none !important;
@@ -11096,8 +10944,8 @@ body.bottom-collapse-mode #collapse-expand-btn {
     display: none !important;
 }
 
-/* 鏉堟挸鍙嗗鍡楀帒鐠佺ǹ顦跨悰灞炬▔缁€鐚寸礄閺堚偓婢讹拷 3 鐞涘矉绱濈搾鍛毉濠婃艾濮╅敍锟�
-   閸橈拷 CSS 瀵搫鍩� nowrap + hidden + ellipsis 闁夸焦鍨氶崡鏇☆攽閿涘矁绻栭柌宀冾洬閻╂牕娲� textarea 姒涙ǹ顓荤悰灞艰礋 */
+/* 鏉堟挸鍙嗗鍡楀帒鐠佺ǹ顦跨悰灞炬▔缁€鐚寸礄閺堚偓婢讹拷 3 鐞涘矉绱濈搾鍛毉濠婃艾濮╅敍锟 
+   閸橈拷 CSS 瀵搫鍩  nowrap + hidden + ellipsis 闁夸焦鍨氶崡鏇☆攽閿涘矁绻栭柌宀冾洬閻╂牕娲  textarea 姒涙ǹ顓荤悰灞艰礋 */
 .message-input {
     white-space: pre-wrap !important;
     overflow-y: auto !important;
@@ -11107,7 +10955,7 @@ body.bottom-collapse-mode #collapse-expand-btn {
 }
 
 /* 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓
-   妫ｆ牠銆夐弨褰掆偓锟� 璺� 缁楊兛绗佸銉窗閸欏苯鍤懕濠傘亯闁诧拷"鐎佃鏌熸径鏉戝剼" = 閹峰秳绔撮幏锟�
+   妫ｆ牠銆夐弨褰掆偓锟  璺  缁楊兛绗佸銉窗閸欏苯鍤懕濠傘亯闁诧拷"鐎佃鏌熸径鏉戝剼" = 閹峰秳绔撮幏锟 
    閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 */
 .message-avatar {
     cursor: pointer;
@@ -11124,8 +10972,8 @@ body.bottom-collapse-mode #collapse-expand-btn {
 }
 
 
-/* 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 鐠囶參鐓跺鏃€鍦洪敍鍫滆雹瀵邦喕淇婇敍宀€鐣濆ú浣哄閿涙艾锛愬▔銏犲К + 閺冨爼鏆遍敍锟� 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 */
-/* 缂佹瑦绉烽幁顖氬 user-select:none閿涘矂妲诲锟� iOS 闂€鎸庡瘻闁鑵戦弬鍥ㄦ拱/瀵湱閮寸紒鐔诲綅閸楋拷 */
+/* 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 鐠囶參鐓跺鏃€鍦洪敍鍫滆雹瀵邦喕淇婇敍宀€鐣濆ú浣哄閿涙艾锛愬▔銏犲К + 閺冨爼鏆遍敍锟  閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 */
+/* 缂佹瑦绉烽幁顖氬 user-select:none閿涘矂妲诲锟  iOS 闂€鎸庡瘻闁鑵戦弬鍥ㄦ拱/瀵湱閮寸紒鐔诲綅閸楋拷 */
 .message-wrapper.has-voice .message-content-wrapper,
 .message-wrapper.has-voice .message {
     -webkit-user-select: none;
@@ -11162,7 +11010,7 @@ body.bottom-collapse-mode #collapse-expand-btn {
     opacity: 0.9;
 }
 
-/* 閼颁礁鍘撶槐鐘绘閽樺骏绱欓崥鎴濇倵閸忕厧顔愰敍锟�*/
+/* 閼颁礁鍘撶槐鐘绘閽樺骏绱欓崥鎴濇倵閸忕厧顔愰敍锟 */
 .voice-bubble-bars, .voice-bubble-wave, .voice-bubble-icon { display: none !important; }
 
 /* 鏉烆剚鏋冪€涙绮ㄩ弸婊冪潔缁€鍝勬躬鐠囶參鐓跺鏃€鍦烘稉瀣煙 */
@@ -11184,9 +11032,9 @@ body.bottom-collapse-mode #collapse-expand-btn {
     opacity: 0.7;
 }
 
-/* 鐠囶參鐓堕弶鈥茬瑓閺傜鍒涢惃鍕瀮鐎涙せ鈧柡鈧棃顤侀懝鍙夋暭閹存劗鎴烽幍鎸庣毜濞壜ゅ殰瀹歌京娈戦弬鍥х摟閼癸拷(inherit)閿涘奔绗夐崘宥呭礋閻欘剙鍟撳璁崇娑擃亜褰夐柌蹇嬧偓锟�
-   鏉╂瑦鐗卞鏃€鍦洪惃顔垮亞 CSS 閻╁瓨甯撮弨锟� .message-received/.message-sent 閻拷 color 閺冭绱�
-   鏉╂瑦顔岄弬鍥х摟娴兼俺绐￠惈鈧稉鈧挧宄板綁閿涙稓鏁� opacity 閸嬶拷"濮ｆ梹顒滈弬鍥ㄨ窗娑撯偓閻愶拷"閻ㄥ嫬鎬ラ崠鏍电礉閼板奔绗夐弰顖氬綗婢舵牗瀵氱€规矮绔存稉顏堫杹閼硅绱�
+/* 鐠囶參鐓堕弶鈥茬瑓閺傜鍒涢惃鍕瀮鐎涙せ鈧柡鈧棃顤侀懝鍙夋暭閹存劗鎴烽幍鎸庣毜濞壜ゅ殰瀹歌京娈戦弬鍥х摟閼癸拷(inherit)閿涘奔绗夐崘宥呭礋閻欘剙鍟撳璁崇娑擃亜褰夐柌蹇嬧偓锟 
+   鏉╂瑦鐗卞鏃€鍦洪惃顔垮亞 CSS 閻╁瓨甯撮弨锟  .message-received/.message-sent 閻拷 color 閺冭绱 
+   鏉╂瑦顔岄弬鍥х摟娴兼俺绐￠惈鈧稉鈧挧宄板綁閿涙稓鏁  opacity 閸嬶拷"濮ｆ梹顒滈弬鍥ㄨ窗娑撯偓閻愶拷"閻ㄥ嫬鎬ラ崠鏍电礉閼板奔绗夐弰顖氬綗婢舵牗瀵氱€规矮绔存稉顏堫杹閼硅绱 
    鏉╂瑦鐗辨稉宥囶吀濮樻梹鍦洪弬鍥х摟閺堚偓缂佸牊妲告禒鈧稊鍫ヮ杹閼硅绱濆鍗炲閻ㄥ嫯顫囬幇鐔煎厴閼虫垝绻氶幐浣风閼疯揪绱濇稉宥勭窗閸戣櫣骞囬弬鍥х摟閸滃本鐨靛▔鈥愁嚠娑撳秳绗傞惃鍕剰閸愶拷 */
 .voice-fake-text {
     margin-top: 4px;
@@ -11198,15 +11046,15 @@ body.bottom-collapse-mode #collapse-expand-btn {
 }
 
 /* 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 鐞涖劍鍎忛棃銏℃緲娴犲灝浜曟穱鈩冩暭闁拷 閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓閳光偓 */
-/* 闂呮劘妫岄弫瀛樻蒋 tab 閺嶅骏绱欓幋锟�/鐎佃鏌�/閹峰秳绔撮幏锟�/濞ｈ濮�/缁狅紕鎮婇敍锟�*/
+/* 闂呮劘妫岄弫瀛樻蒋 tab 閺嶅骏绱欓幋锟 /鐎佃鏌 /閹峰秳绔撮幏锟 /濞ｈ濮 /缁狅紕鎮婇敍锟 */
 #user-sticker-picker .combo-tabs-header {
     display: none !important;
 }
 
 /* === STICKER PANEL v3 - 2026-05-31 ===
-   鐞涖劍鍎忛棃銏℃緲娴犲灝浜曟穱鈽呯窗picker 瀹歌尙绮＄悮锟� JS 缁夎鍩� input-area 娑斿澧犻敍锟�
-   wrapper 閻拷 column 鐠侊拷 picker 閸︺劋绗傞妴涔畁put-area 閸︺劋绗呴敍锟�
-   picker 閻拷 static 閹炬垿鐝� wrapper閿涘苯娲滄稉锟� wrapper bottom:0 fixed閿涘本澧嶆禒銉ょ矤鎼存洟鍎村鈧稉濠囨毐 */
+   鐞涖劍鍎忛棃銏℃緲娴犲灝浜曟穱鈽呯窗picker 瀹歌尙绮＄悮锟  JS 缁夎鍩  input-area 娑斿澧犻敍锟 
+   wrapper 閻拷 column 鐠侊拷 picker 閸︺劋绗傞妴涔畁put-area 閸︺劋绗呴敍锟 
+   picker 閻拷 static 閹炬垿鐝  wrapper閿涘苯娲滄稉锟  wrapper bottom:0 fixed閿涘本澧嶆禒銉ょ矤鎼存洟鍎村鈧稉濠囨毐 */
 body .input-area-wrapper {
     display: flex !important;
     flex-direction: column !important;
@@ -11229,9 +11077,9 @@ body #user-sticker-picker.sticker-picker-popover.active {
     right: auto !important;
     top: auto !important;
     bottom: auto !important;
-    /* 閺堚偓婢舵牕鐪伴崘宥呭幑娑撯偓鐏炲倷绗夐柅蹇旀鎼存洝澹婇垾鏂衡偓锟�.combo-tabs-header 鐞氼偊娈ｉ挊蹇庣閸氬函绱�
+    /* 閺堚偓婢舵牕鐪伴崘宥呭幑娑撯偓鐏炲倷绗夐柅蹇旀鎼存洝澹婇垾鏂衡偓锟 .combo-tabs-header 鐞氼偊娈ｉ挊蹇庣閸氬函绱 
        閸掑棛绮嶉崶鐐垼鐞涘本妲告潻娆庨嚋闂堛垺婢橀柌灞炬付閸忓牆鍤悳鎵畱娑撴粏銈块敍灞肩閸撳秴鐣犻懛顏勭箒閻ㄥ嫯鍎楅弲顖濆濞屄ゅ厴鐎瑰苯鍙忛惄鏍︾秶閿涳拷
-       娴兼岸婀堕崙鍝勬倵闂堛垻娈戦懕濠傘亯閸愬懎顔愰妴鍌滄纯閹恒儱婀張鈧径鏍х湴闁捐桨绔寸仦鍌︾礉娑撳秶顓搁柌宀勬桨娴犺缍嶇€涙劕鍘撶槐鐘哄剹閺咁垱婀佸▽鈩冩箒闂傤噣顣介柈钘夊幑瀵版ぞ缍� */
+       娴兼岸婀堕崙鍝勬倵闂堛垻娈戦懕濠傘亯閸愬懎顔愰妴鍌滄纯閹恒儱婀張鈧径鏍х湴闁捐桨绔寸仦鍌︾礉娑撳秶顓搁柌宀勬桨娴犺缍嶇€涙劕鍘撶槐鐘哄剹閺咁垱婀佸▽鈩冩箒闂傤噣顣介柈钘夊幑瀵版ぞ缍  */
     background: var(--secondary-bg) !important;
 }
 
@@ -11239,7 +11087,7 @@ body #user-sticker-picker .empty-sticker-tip {
     display: none !important;
 }
 
-/* 閸愬懎顔愰崠杞扮瑐閺傜懓濮�"濞ｈ濮炵悰銊﹀剰"閺嶅洭顣� 閳ユ柡鈧拷 闁俺绻� JS 閸旓拷 class 閸愬啿鐣鹃弰鍓с仛娑撳骸鎯� */
+/* 閸愬懎顔愰崠杞扮瑐閺傜懓濮 "濞ｈ濮炵悰銊﹀剰"閺嶅洭顣  閳ユ柡鈧拷 闁俺绻  JS 閸旓拷 class 閸愬啿鐣鹃弰鍓с仛娑撳骸鎯  */
 #user-sticker-picker .combo-content-area.show-title::before {
     content: "濞ｈ濮炵悰銊﹀剰";
     display: block;
@@ -11259,7 +11107,7 @@ body #user-sticker-picker .empty-sticker-tip {
     gap: 14px !important;
 }
 
-/* 閸旂姴褰块弽鐓庣摍閿涘牊鍧婇崝鐘恒€冮幆鍛弳閸欙綇绱�*/
+/* 閸旂姴褰块弽鐓庣摍閿涘牊鍧婇崝鐘恒€冮幆鍛弳閸欙綇绱 */
 .sticker-grid-add {
     aspect-ratio: 1 / 1;
     border-radius: 8px;
@@ -11279,7 +11127,7 @@ body #user-sticker-picker .empty-sticker-tip {
     transform: scale(1.05);
 }
 
-/* 鐟欙箑鐫嗙拋鎯ь槵娑撳⿵绱濋崚鐘绘珟閹稿鎸虫妯款吇閸欘垵顫嗛敍鍫滅瑝闂堬拷 hover閿涘绱濋柆鍨帳 iOS 缁楊兛绔村▎锟� tap 娴犲懓袝閸欙拷 hover */
+/* 鐟欙箑鐫嗙拋鎯ь槵娑撳⿵绱濋崚鐘绘珟閹稿鎸虫妯款吇閸欘垵顫嗛敍鍫滅瑝闂堬拷 hover閿涘绱濋柆鍨帳 iOS 缁楊兛绔村▎锟  tap 娴犲懓袝閸欙拷 hover */
 @media (hover: none) {
     body #user-sticker-picker .sticker-delete-btn {
         opacity: 0.85 !important;
@@ -11330,7 +11178,7 @@ body #user-sticker-picker .empty-sticker-tip {
     pointer-events: none;
 }
 
-/* 婢舵挳鍎� */
+/* 婢舵挳鍎  */
 .cd-header {
     background: var(--accent-color);
     padding: 12px 16px;
@@ -11369,7 +11217,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .cd-stats-btn:hover { background: rgba(255,255,255,0.35); }
 .cd-stats-btn i { font-size: 11px; }
 
-/* 瀹搞儱鍙块弽锟� */
+/* 瀹搞儱鍙块弽锟  */
 .cd-toolbar {
     background: rgba(var(--accent-color-rgb), 0.08);
     border-bottom: 1px solid rgba(var(--accent-color-rgb), 0.2);
@@ -11431,7 +11279,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .cd-chip.active i { color: #fff; }
 
-/* 閼奉亜鐣炬稊澶夌瑓閹峰褰嶉崡锟� */
+/* 閼奉亜鐣炬稊澶夌瑓閹峰褰嶉崡锟  */
 .cd-dropdown {
     display: none;
     position: absolute;
@@ -11522,7 +11370,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .cd-cal-m:hover { background: rgba(var(--accent-color-rgb), 0.1); }
 .cd-cal-m.active { background: var(--accent-color); color: #fff; font-weight: 500; }
 
-/* 娑撹缍� */
+/* 娑撹缍  */
 .cd-body {
     display: flex;
     flex: 1;
@@ -11569,7 +11417,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .cd-pages::-webkit-scrollbar { display: none; }
 
-/* 閺堝鍤滅€规矮绠熼懗灞炬珯閺冭绱濈紒娆愭箑娴犺姤鐖ｇ粵鎯ф嫲濮ｅ繑娼拋鏉跨秿閸旂姴宕愰柅蹇旀閽傛瑥鐪伴敍灞肩箽鐠囦焦鏋冪€涙褰茬拠锟� */
+/* 閺堝鍤滅€规矮绠熼懗灞炬珯閺冭绱濈紒娆愭箑娴犺姤鐖ｇ粵鎯ф嫲濮ｅ繑娼拋鏉跨秿閸旂姴宕愰柅蹇旀閽傛瑥鐪伴敍灞肩箽鐠囦焦鏋冪€涙褰茬拠锟  */
 .cd-pages.cd-has-bg .cd-month-label {
     background: rgba(255, 252, 245, 0.88);
     backdrop-filter: blur(6px);
@@ -11735,7 +11583,7 @@ body #user-sticker-picker .empty-sticker-tip {
     margin-bottom: 12px;
     display: block;
 }
-/* 濮ｅ繋閲滈張鍫㈡畱缁岃櫣濮搁幀渚婄窗缁毖冨櫨娑撯偓娴滄冻绱欓崶鐘辫礋婢舵矮閲滈張鍫滃敜娴兼艾婀崥灞肩妞ょ敻鍣烽敍锟� */
+/* 濮ｅ繋閲滈張鍫㈡畱缁岃櫣濮搁幀渚婄窗缁毖冨櫨娑撯偓娴滄冻绱欓崶鐘辫礋婢舵矮閲滈張鍫滃敜娴兼艾婀崥灞肩妞ょ敻鍣烽敍锟  */
 .cd-empty-month {
     padding: 24px 24px;
     font-size: 12px;
@@ -11862,16 +11710,16 @@ body #user-sticker-picker .empty-sticker-tip {
     font-size: 13px;
 }
 
-/* 妤傛ḿ楠囬崝鐔诲厴闁诧拷"閺侇剝顕張鐔风窡"閸楃姳缍呮い锟� */
+/* 妤傛ḿ楠囬崝鐔诲厴闁诧拷"閺侇剝顕張鐔风窡"閸楃姳缍呮い锟  */
 .settings-item.settings-item-disabled {
     opacity: 0.45;
     cursor: not-allowed;
     pointer-events: none;
 }
 
-/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡锟�
+/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡锟 
    閹懍鑽嗙粚娲？閿涘潏ouple space閿涳拷
-閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡锟� */
+閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡锟  */
 
 /* 閳光偓閳光偓 閸忋劌鐫嗘い鐢告桨閸忋儱婧€ 閳光偓閳光偓 */
 #couple-space-page {
@@ -11958,7 +11806,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .cs-pill.cs-pill-on { background: rgba(var(--accent-color-rgb),.14); }
 .cs-pill:active { transform: scale(0.86); }
 
-/* PNG 閸ョ偓鐖� mask-image閿涘牓顤侀懝鑼剁闂呭繋瀵屾０妯垮閿涳拷 */
+/* PNG 閸ョ偓鐖  mask-image閿涘牓顤侀懝鑼剁闂呭繋瀵屾０妯垮閿涳拷 */
 .cs-pill-icon {
     display: block;
     width: 22px; height: 22px;
@@ -11980,7 +11828,7 @@ body #user-sticker-picker .empty-sticker-tip {
 #csp-period .cs-pill-icon { -webkit-mask-image: url('data:image/png;base64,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'); mask-image: url('data:image/png;base64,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'); }
 
 
-/* 閳光偓閳光偓 閸愬懎顔愰崠锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閸愬懎顔愰崠锟  閳光偓閳光偓 */
 .cs-content {
     flex: 1; overflow: hidden; position: relative;
 }
@@ -12099,7 +11947,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .cs-cmt-preview-item .cs-cmt-author { color: var(--text-primary); font-weight: 500; }
 
-/* 閳光偓閳光偓 闁喚鍍� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 闁喚鍍  閳光偓閳光偓 */
 #cs-overlay {
     position: fixed; inset: 0; z-index: 1800;
     background: rgba(0,0,0,0); pointer-events: none;
@@ -12194,7 +12042,7 @@ body #user-sticker-picker .empty-sticker-tip {
     display: flex; align-items: center; justify-content: center;
 }
 
-/* 閳光偓閳光偓 缁岃櫣濮搁幀锟� & 閸楀啿鐨㈡稉濠勫殠 閳光偓閳光偓 */
+/* 閳光偓閳光偓 缁岃櫣濮搁幀锟  & 閸楀啿鐨㈡稉濠勫殠 閳光偓閳光偓 */
 .cs-empty {
     display: flex; flex-direction: column; align-items: center;
     justify-content: center; min-height: 40vh;
@@ -12280,7 +12128,7 @@ body #user-sticker-picker .empty-sticker-tip {
     display: flex; align-items: center; justify-content: center;
 }
 
-/* 閳光偓閳光偓 闁惧啴鎽忛柅姘辩叀瀵懓鍤仦锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 闁惧啴鎽忛柅姘辩叀瀵懓鍤仦锟  閳光偓閳光偓 */
 .cs-notif-popup {
     position: absolute; top: 52px; right: 12px;
     width: 270px; max-height: 340px;
@@ -12330,11 +12178,11 @@ body #user-sticker-picker .empty-sticker-tip {
 .cs-prev-video-icon i { color: #fff; font-size: 20px; }
 
 
-/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅�
-   閻╃ǹ鍞� (album)
-   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅� */
+/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅 
+   閻╃ǹ鍞  (album)
+   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅  */
 
-/* OSS缂傝櫣娓锋い锟� */
+/* OSS缂傝櫣娓锋い锟  */
 .al-no-oss {
     grid-column: 1 / -1;
     display: flex; flex-direction: column; align-items: center;
@@ -12367,15 +12215,15 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .al-subtab.on { color: var(--accent-color); border-bottom-color: var(--accent-color); }
 
-/* 鐟欏棗娴樼€圭懓娅� */
+/* 鐟欏棗娴樼€圭懓娅  */
 .al-view { flex: 1; flex-direction: column; overflow: hidden; }
 
-/* 閳光偓閳光偓 閻╃ǹ鍞介崚妤勩€� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閻╃ǹ鍞介崚妤勩€  閳光偓閳光偓 */
 .al-albums-grid {
     display: grid; grid-template-columns: 1fr 1fr;
     align-content: start; /* 娑撳秷顩﹂幎濠傤啇閸ｃ劌顦挎担娆戞畱缁岃櫣娅ф妯哄閹藉﹥娣崇紒娆愮槨娑撯偓鐞涳拷 */
-    align-items: start;   /* 濮ｅ繐绱堕崡锛勫閹稿鍤滃鍗炵杽闂勫懘娓剁憰浣烘畱妤傛ê瀹抽弰鍓с仛閿涘奔绗夌悮顐ｅ娴硷拷/閸樺缂夐幋鎰閸氬奔绔寸悰灞藉焼閻ㄥ嫬宕遍悧鍥︾閺嶇兘鐝� */
-    grid-auto-rows: min-content; /* 閸忔娊鏁穱顔碱槻閿涙俺绻栨稉顏勵啇閸ｃ劋绠ｉ崜宥堫潶婢舵牕鐪伴梽鎰煑娴滃棙鈧鐝惔锔肩礉鐎佃壈鍤уВ蹇氼攽鐞氼偉鎻╅獮鍐插瀻鏉╂瑤閲滄稉宥咁檮閻€劎娈戞妯哄閵嗕礁鍞寸€硅瀛╅崙鍝勫綌閸掗绗呮稉鈧悰灞烩偓锟�
+    align-items: start;   /* 濮ｅ繐绱堕崡锛勫閹稿鍤滃鍗炵杽闂勫懘娓剁憰浣烘畱妤傛ê瀹抽弰鍓с仛閿涘奔绗夌悮顐ｅ娴硷拷/閸樺缂夐幋鎰閸氬奔绔寸悰灞藉焼閻ㄥ嫬宕遍悧鍥︾閺嶇兘鐝  */
+    grid-auto-rows: min-content; /* 閸忔娊鏁穱顔碱槻閿涙俺绻栨稉顏勵啇閸ｃ劋绠ｉ崜宥堫潶婢舵牕鐪伴梽鎰煑娴滃棙鈧鐝惔锔肩礉鐎佃壈鍤уВ蹇氼攽鐞氼偉鎻╅獮鍐插瀻鏉╂瑤閲滄稉宥咁檮閻€劎娈戞妯哄閵嗕礁鍞寸€硅瀛╅崙鍝勫綌閸掗绗呮稉鈧悰灞烩偓锟 
                                      鏉╂瑨顢戝鍝勫煑"濮ｅ繋绔寸悰灞惧瘻閸愬懎顔愮€圭偤妾棁鈧憰浣烘畱閺堚偓鐏忓繘鐝惔锔芥降缁狅拷"閿涘奔绗夋导姘晙鐞氼偅鈧鐝惔锔跨瑝婢剁喕鈧苯甯囩紓鈺嬬礉
                                      閻╃ǹ鍞介弫浼村櫤婢舵氨娈戠拠婵呯窗濮濓絽鐖剁憴锕€褰傛潻娆庨嚋鐎圭懓娅掗懛顏勭箒閻ㄥ嫪绗傛稉瀣泊閸旑煉绱濇稉宥呭閸濆秵顒滅敮闀愬▏閻拷 */
     gap: 12px; padding: 14px;
@@ -12393,7 +12241,7 @@ body #user-sticker-picker .empty-sticker-tip {
     width: 100%; overflow: hidden; position: relative;
 }
 .al-cover::before {
-    content: ''; display: block; padding-top: 100%; /* 閻€劎娅ㄩ崚鍡樼槷padding閹炬垿鐝惔锔肩礉濮ｏ拷 aspect-ratio 閺囧菙閿涘矂浼╅崗宥堢缂冩垶鐗搁懛顏勫З缁犳顢戞妯绘娴溠呮晸閸愯尙鐛婄€佃壈鍤х悰灞肩瑢鐞涘矂鍣搁崣锟� */
+    content: ''; display: block; padding-top: 100%; /* 閻€劎娅ㄩ崚鍡樼槷padding閹炬垿鐝惔锔肩礉濮ｏ拷 aspect-ratio 閺囧菙閿涘矂浼╅崗宥堢缂冩垶鐗搁懛顏勫З缁犳顢戞妯绘娴溠呮晸閸愯尙鐛婄€佃壈鍤х悰灞肩瑢鐞涘矂鍣搁崣锟  */
 }
 .al-cover > img, .al-cover > .al-cover-empty {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -12416,7 +12264,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .al-album-name { font-size: 13px; color: var(--text-primary); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .al-album-cnt  { font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
 
-/* 閳光偓閳光偓 缂冩垶鐗� topbar 閳光偓閳光偓 */
+/* 閳光偓閳光偓 缂冩垶鐗  topbar 閳光偓閳光偓 */
 .al-grid-topbar {
     display: flex; align-items: center; gap: 6px;
     padding: 10px 12px; flex-shrink: 0;
@@ -12527,7 +12375,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .al-detail-empty {
     font-size: 48px; opacity: 0.4;
 }
-/* 閺€鎯版閹稿鎸抽敍姝爄xed閸︹暊etail overlay娑撳⿵绱漝etail-main婢舵牠娼� */
+/* 閺€鎯版閹稿鎸抽敍姝爄xed閸︹暊etail overlay娑撳⿵绱漝etail-main婢舵牠娼  */
 .al-detail-fav {
     position: absolute; bottom: 80px; right: 16px;
     width: 44px; height: 44px; border-radius: 50%;
@@ -12562,7 +12410,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .al-strip-play i { color: #fff; font-size: 10px; }
 
-/* 閳光偓閳光偓 閸ョ偞鏁圭粩锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閸ョ偞鏁圭粩锟  閳光偓閳光偓 */
 .al-trash-tip { font-size: 12px; color: var(--text-secondary); padding: 10px 14px 4px; text-align: center; }
 .al-trash-grid { padding-top: 8px; }
 .al-trash-cell { position: relative; }
@@ -12582,7 +12430,7 @@ body #user-sticker-picker .empty-sticker-tip {
     display: flex; align-items: center; justify-content: center;
 }
 
-/* 閳光偓閳光偓 缁岃櫣濮搁幀锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 缁岃櫣濮搁幀锟  閳光偓閳光偓 */
 .al-empty {
     flex: 1; display: flex; flex-direction: column;
     align-items: center; justify-content: center;
@@ -12591,12 +12439,12 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .al-empty i { font-size: 36px; }
 
-/* 閳光偓閳光偓 OSS缂傝櫣娓锋い闈涚湷娑擃厺鎱ㄥ锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 OSS缂傝櫣娓锋い闈涚湷娑擃厺鎱ㄥ锟  閳光偓閳光偓 */
 .al-no-oss { text-align: center; } /* grid-column already set above */
 .al-no-oss-desc { text-align: center; }
 .al-no-oss-path { text-align: center; }
 
-/* 閳光偓閳光偓 閻╃ǹ鍞介崡锟� 閳帮拷 閹稿鎸� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閻╃ǹ鍞介崡锟  閳帮拷 閹稿鎸  閳光偓閳光偓 */
 .al-album-more {
     width: 24px; height: 24px; border-radius: 50%;
     background: none; border: none; cursor: pointer;
@@ -12607,7 +12455,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .al-album-more:active { background: var(--border-color); }
 
-/* 閳光偓閳光偓 閻╃ǹ鍞介弴鏉戭樋閹垮秳缍� Action Sheet 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閻╃ǹ鍞介弴鏉戭樋閹垮秳缍  Action Sheet 閳光偓閳光偓 */
 .al-action-mask {
     position: absolute; inset: 0;
     background: rgba(0,0,0,0.4);
@@ -12644,7 +12492,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .al-action-cancel:active { opacity: 0.7; }
 
-/* 閳光偓閳光偓 閸ョ偞鏁圭粩锟� tip 閸︺劌绨抽柈锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閸ョ偞鏁圭粩锟  tip 閸︺劌绨抽柈锟  閳光偓閳光偓 */
 .al-trash-tip {
     font-size: 12px; color: var(--text-secondary);
     padding: 12px 14px 4px; text-align: center;
@@ -12661,7 +12509,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .al-view { display: flex; }
 .al-albums-grid { overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
-/* 绾喛顓诲鍦崶閺嶅洭顣�/閹诲繗鍫� */
+/* 绾喛顓诲鍦崶閺嶅洭顣 /閹诲繗鍫  */
 .al-confirm-title {
     font-size: 16px; font-weight: 600; color: var(--text-primary);
     padding: 18px 20px 4px; text-align: center;
@@ -12671,7 +12519,7 @@ body #user-sticker-picker .empty-sticker-tip {
     padding: 0 20px 14px; text-align: center; line-height: 1.6;
 }
 
-/* 閳光偓閳光偓 閹懍鑽嗙粚娲？璺箛鍐╁剰閹靛澶� tab 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閹懍鑽嗙粚娲？璺箛鍐╁剰閹靛澶  tab 閳光偓閳光偓 */
 .cs-mood-hd {
     display: flex; align-items: center;
     justify-content: space-between;
@@ -12684,7 +12532,7 @@ body #user-sticker-picker .empty-sticker-tip {
     padding-bottom: 2px;
 }
 
-/* 閸ョ偞鏁圭粩锟� bottom-sheet overlay */
+/* 閸ョ偞鏁圭粩锟  bottom-sheet overlay */
 .cs-mood-trash-overlay {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.45);
@@ -12708,7 +12556,7 @@ body #user-sticker-picker .empty-sticker-tip {
     flex-shrink: 0;
 }
 
-/* 閳光偓閳光偓 韫囧啯鍎忕紓鏍帆閸ｃ劍鏌婇悧锟� header 閳光偓閳光偓 */
+/* 閳光偓閳光偓 韫囧啯鍎忕紓鏍帆閸ｃ劍鏌婇悧锟  header 閳光偓閳光偓 */
 .mde-header {
     display: flex; align-items: center;
     justify-content: space-between;
@@ -12778,16 +12626,16 @@ body #user-sticker-picker .empty-sticker-tip {
     border: 1px solid var(--border-color);
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
-/* 閺冦儱宸婚崡锛勫閼冲本娅欓悽锟� primary-bg閿涘矁顔€ secondary-bg 閻ㄥ嫭妫╅張鐔哥壐鐎涙劕褰茬憴锟� */
+/* 閺冦儱宸婚崡锛勫閼冲本娅欓悽锟  primary-bg閿涘矁顔€ secondary-bg 閻ㄥ嫭妫╅張鐔哥壐鐎涙劕褰茬憴锟  */
 #cs-mood-cal-card {
     background: var(--primary-bg);
 }
-/* 缂佺喕顓哥€圭懓娅掗崘鍛纯閹恒儰濞囬悽銊у箛閺堬拷 mood-stat-group 閺嶅嘲绱￠敍灞肩瑝闂団偓鐟曚礁顦荤仦锟� card 閺嶅嘲绱� */
+/* 缂佺喕顓哥€圭懓娅掗崘鍛纯閹恒儰濞囬悽銊у箛閺堬拷 mood-stat-group 閺嶅嘲绱￠敍灞肩瑝闂団偓鐟曚礁顦荤仦锟  card 閺嶅嘲绱  */
 .cs-mood-card #mood-stats-container {
     padding: 0;
 }
 
-/* 閳光偓閳光偓 閻╃ǹ鍞� tab header閿涘牅绗岄崝銊︹偓锟�/韫囧啯鍎忛幍瀣娣囨繃瀵旀稉鈧懛杈剧礆 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閻╃ǹ鍞  tab header閿涘牅绗岄崝銊︹偓锟 /韫囧啯鍎忛幍瀣娣囨繃瀵旀稉鈧懛杈剧礆 閳光偓閳光偓 */
 .cs-al-hd {
     display: flex; align-items: center;
     justify-content: space-between;
@@ -12802,7 +12650,7 @@ body #user-sticker-picker .empty-sticker-tip {
 
 /* 閳光偓閳光偓 閸斻劍鈧拷 feed 濠婃艾濮╃悰灞艰礋 閳光偓閳光偓 */
 
-/* 婢舵潙鍎�+tab 閹舵ê褰旂€圭懓娅� */
+/* 婢舵潙鍎 +tab 閹舵ê褰旂€圭懓娅  */
 #cs-header-body {
     overflow: hidden;
     transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1),
@@ -12835,12 +12683,12 @@ body #user-sticker-picker .empty-sticker-tip {
     pointer-events: auto;
 }
 
-/* topbar 閺佺繝缍嬮崷銊︾泊閸斻劍妞傞崣顖滃仯閸戜紮绱欓梽锟� icon 閹稿鎸虫稊瀣樆閻ㄥ嫬灏崺鐕傜礆 */
+/* topbar 閺佺繝缍嬮崷銊︾泊閸斻劍妞傞崣顖滃仯閸戜紮绱欓梽锟  icon 閹稿鎸虫稊瀣樆閻ㄥ嫬灏崺鐕傜礆 */
 #cs-topbar.cs-topbar-scrolled {
     cursor: pointer;
 }
 
-/* 閸欐垵绗� FAB */
+/* 閸欐垵绗  FAB */
 #cs-feed-fab {
     position: absolute;
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -12867,16 +12715,16 @@ body #user-sticker-picker .empty-sticker-tip {
 #cs-outer-header {
     padding: 0 16px;
 }
-/* 閸︼拷 feed panel 閸愬懏妞傞敍宀€鏁ょ拹锟� margin 閹跺灚绉� panel 閻拷 16px padding */
+/* 閸︼拷 feed panel 閸愬懏妞傞敍宀€鏁ょ拹锟  margin 閹跺灚绉  panel 閻拷 16px padding */
 #cs-panel-feed #cs-outer-header {
     margin: 0 -16px;
     padding: 0 16px;
 }
 
-/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅�
-   缁绢亜搴烽弮锟� tab閿涘潏s-panel-ann閿涘绗撻悽銊︾壉瀵拷
-   濞夈劍鍓伴敍姘涧濞ｈ濮為敍灞肩瑝娣囶喗鏁兼禒璁崇秿閸樼喐婀侀崗鍐閺嶅嘲绱�
-   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅� */
+/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅 
+   缁绢亜搴烽弮锟  tab閿涘潏s-panel-ann閿涘绗撻悽銊︾壉瀵拷
+   濞夈劍鍓伴敍姘涧濞ｈ濮為敍灞肩瑝娣囶喗鏁兼禒璁崇秿閸樼喐婀侀崗鍐閺嶅嘲绱 
+   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅  */
 
 /* panel header */
 .cs-ann-hd {
@@ -12891,7 +12739,7 @@ body #user-sticker-picker .empty-sticker-tip {
     padding-bottom: 2px;
 }
 
-/* 閳光偓閳光偓 缁绢亜搴烽弮锟� bottom sheet 閸愬懎顔愰崠锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 缁绢亜搴烽弮锟  bottom sheet 閸愬懎顔愰崠锟  閳光偓閳光偓 */
 .cs-ann-sheet-body {
     flex: 1; overflow-y: auto;
     padding: 16px 16px 24px;
@@ -12926,7 +12774,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .cs-ann-delete-btn:active { background: rgba(255,80,80,0.15); }
 
-/* 閳光偓閳光偓 鐏忎線娼伴崶鍓у闁瀚ㄩ崳锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 鐏忎線娼伴崶鍓у闁瀚ㄩ崳锟  閳光偓閳光偓 */
 .cs-ann-cover-row {
     display: flex; align-items: center; gap: 12px;
 }
@@ -12956,7 +12804,7 @@ body #user-sticker-picker .empty-sticker-tip {
     display: flex; align-items: center; justify-content: center;
 }
 
-/* 閳光偓閳光偓 妞ゅ爼鍎寸拋鈩冩殶閸ｃ劎鐝幒鎺炵窗閸氬秶袨閸︺劋绗傞敍灞炬殶鐎涳拷+婢垛晛婀稉锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 妞ゅ爼鍎寸拋鈩冩殶閸ｃ劎鐝幒鎺炵窗閸氬秶袨閸︺劋绗傞敍灞炬殶鐎涳拷+婢垛晛婀稉锟  閳光偓閳光偓 */
 .cs-days-title {
     text-align: center;
     font-size: 13px;
@@ -12975,7 +12823,7 @@ body #user-sticker-picker .empty-sticker-tip {
     color: var(--text-secondary);
 }
 
-/* 閳光偓閳光偓 缁绢亜搴烽弮銉嚊閹懘銆� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 缁绢亜搴烽弮銉嚊閹懘銆  閳光偓閳光偓 */
 .ann-detail-page {
     position: absolute;
     left: 0;
@@ -12994,7 +12842,7 @@ body #user-sticker-picker .empty-sticker-tip {
     transform: translateX(0);
     pointer-events: auto;
 }
-/* topbar 闂堢姳绗傞敍姘毈 padding閿涘矁绐� panel header 鐟欏棜顫庣€靛綊缍� */
+/* topbar 闂堢姳绗傞敍姘毈 padding閿涘矁绐  panel header 鐟欏棜顫庣€靛綊缍  */
 .ann-detail-topbar {
     display: flex;
     align-items: center;
@@ -13013,7 +12861,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .ann-detail-edit-btn:active { opacity: 0.6; }
 
-/* 閸楋紕澧栭崡鏇犲閻ｆ瑧娅ч敍姘箯閸欏啿濮炴径褝绱濈捄锟� topbar 閺冪姴鍙� */
+/* 閸楋紕澧栭崡鏇犲閻ｆ瑧娅ч敍姘箯閸欏啿濮炴径褝绱濈捄锟  topbar 閺冪姴鍙  */
 .ann-detail-body {
     padding: 18px 16px 24px;
 }
@@ -13140,7 +12988,7 @@ body #user-sticker-picker .empty-sticker-tip {
     border-color: rgba(var(--accent-color-rgb), 0.4);
 }
 
-/* 鐠囷附鍎忔い闈涱槵濞夈劌鐫嶇粈锟� */
+/* 鐠囷附鍎忔い闈涱槵濞夈劌鐫嶇粈锟  */
 .ann-detail-remark {
     margin-top: 20px;
     padding: 16px;
@@ -13170,19 +13018,19 @@ body #user-sticker-picker .empty-sticker-tip {
     margin: 6px 0;
 }
 
-/* 閻╂悂浜ｇ拋鈩冩殶閸ｃ劌鎮滄稉濠呭垱缁毖冦仈閸嶏拷/韫囧啰鏁搁崶锟� */
+/* 閻╂悂浜ｇ拋鈩冩殶閸ｃ劌鎮滄稉濠呭垱缁毖冦仈閸嶏拷/韫囧啰鏁搁崶锟  */
 #cs-outer-header .cs-days-text {
     margin-top: 0;
 }
 
-/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅�
+/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅 
    缂佸繑婀＄拋鏉跨秿閿涘潏s-panel-period閿涳拷
-   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅� */
+   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅  */
 
 /* 閸戦缚顢呴柌蹇涱杹閼规彃褰夐柌蹇ョ礄閸嬪繒甯块悷鎵閿涘奔绗夌捄鐔跺瘜妫版ǹ澹婇幐鍌炴尙閿涳拷 */
 #cs-panel-period { --pd-flow-rgb: 210, 80, 100; }
 
-/* 閳光偓閳光偓 閺嶅洭顣介弽锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閺嶅洭顣介弽锟  閳光偓閳光偓 */
 .pd-hd {
     display: flex; align-items: center;
     justify-content: space-between;
@@ -13286,7 +13134,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .pd-cal-cell.pd-today.pd-period { outline-color: rgba(255,255,255,0.6); }
 
-/* 閸ュ彞绶� + 閹稿鎸抽崥宀冾攽 */
+/* 閸ュ彞绶  + 閹稿鎸抽崥宀冾攽 */
 .pd-cal-footer {
     display: flex; align-items: center;
     justify-content: space-between;
@@ -13304,7 +13152,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .pd-dot-period { background: var(--accent-color); }
 .pd-dot-predict { background: rgba(var(--accent-color-rgb), 0.35); }
 
-/* 閳光偓閳光偓 閹枫劌濮╁鈧崗锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閹枫劌濮╁鈧崗锟  閳光偓閳光偓 */
 .pd-toggle-wrap {
     display: flex; align-items: center; gap: 8px;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -13331,7 +13179,7 @@ body #user-sticker-picker .empty-sticker-tip {
 .pd-toggle-track.pd-toggle-on .pd-toggle-thumb { transform: translateX(20px); }
 .pd-toggle-wrap:active .pd-toggle-track { opacity: 0.8; }
 
-/* 閳光偓閳光偓 娴犲﹥妫╅悩鑸碘偓浣筋唶瑜版洖宕遍悧锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 娴犲﹥妫╅悩鑸碘偓浣筋唶瑜版洖宕遍悧锟  閳光偓閳光偓 */
 .pd-status-card {
     background: var(--secondary-bg);
     border: 1px solid var(--border-color);
@@ -13353,7 +13201,7 @@ body #user-sticker-picker .empty-sticker-tip {
     font-size: 11px; color: var(--text-secondary);
 }
 
-/* 缂傝櫣娓烽悩鑸碘偓锟� */
+/* 缂傝櫣娓烽悩鑸碘偓锟  */
 .pd-status-empty {
     display: flex; flex-direction: column;
     align-items: center; gap: 8px;
@@ -13375,7 +13223,7 @@ body #user-sticker-picker .empty-sticker-tip {
     margin-bottom: 14px;
 }
 
-/* 閳光偓閳光偓 閸戦缚顢呴柌锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閸戦缚顢呴柌锟  閳光偓閳光偓 */
 .pd-section { margin-bottom: 16px; }
 .pd-section-label {
     font-size: 12px; font-weight: 600;
@@ -13407,7 +13255,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .pd-flow-btn.pd-flow-active .pd-flow-dot { transform: scale(1.15); }
 
-/* 閳光偓閳光偓 閻ュ洨濮� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閻ュ洨濮  閳光偓閳光偓 */
 .pd-symptoms-wrap {
     display: flex; flex-wrap: wrap; gap: 7px;
 }
@@ -13455,7 +13303,7 @@ body #user-sticker-picker .empty-sticker-tip {
     min-height: 16px;
 }
 
-/* 閳光偓閳光偓 濮婏箒顫楅悾娆掆枅閸楋紕澧� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 濮婏箒顫楅悾娆掆枅閸楋紕澧  閳光偓閳光偓 */
 .pd-letter-card {
     background: var(--secondary-bg);
     border: 1px solid var(--border-color);
@@ -13493,7 +13341,7 @@ body #user-sticker-picker .empty-sticker-tip {
 }
 .pd-letter-line:last-child { border-bottom: none; }
 
-/* 閳光偓閳光偓 閸樺棗褰堕崣顏囶嚢瀵湱鐛ラ敍鍫㈠仯閸戣宸婚崣鍙夋）閺堢噦绱� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閸樺棗褰堕崣顏囶嚢瀵湱鐛ラ敍鍫㈠仯閸戣宸婚崣鍙夋）閺堢噦绱  閳光偓閳光偓 */
 #pd-day-sheet .pd-day-sheet-body {
     padding: 16px;
     overflow-y: auto;
@@ -13610,7 +13458,7 @@ body #user-sticker-picker .empty-sticker-tip {
     opacity: 0.6;
 }
 
-/* 閺冦儱宸婚弽鐓庣摍閿涙碍婀佺拋鏉跨秿閻ㄥ嫬鐨崷鍡欏仯閿涘牓娼紒蹇旀埂閺冦儻绱� */
+/* 閺冦儱宸婚弽鐓庣摍閿涙碍婀佺拋鏉跨秿閻ㄥ嫬鐨崷鍡欏仯閿涘牓娼紒蹇旀埂閺冦儻绱  */
 .pd-cal-cell { position: relative; }
 .pd-cal-dot {
     position: absolute; bottom: 3px; left: 50%;
@@ -13670,7 +13518,7 @@ body #user-sticker-picker .empty-sticker-tip {
     position: absolute;
 }
 
-/* 閳光偓閳光偓 閹懍鑽嗙粚娲？婢逛胶鐒� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閹懍鑽嗙粚娲？婢逛胶鐒  閳光偓閳光偓 */
 #couple-space-page {
     background-image: var(--cs-bg-image, none);
     background-size: cover;
@@ -13679,7 +13527,7 @@ body #user-sticker-picker .empty-sticker-tip {
     background-attachment: local;
 }
 
-/* 閳光偓閳光偓 閹懍鑽嗙粚娲？婢逛胶鐒婇敍姘З閹線銆夐崡锛勫閸楀﹪鈧繑妲� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閹懍鑽嗙粚娲？婢逛胶鐒婇敍姘З閹線銆夐崡锛勫閸楀﹪鈧繑妲  閳光偓閳光偓 */
 #couple-space-page.cs-with-bg .cs-pills {
     background: rgba(var(--secondary-bg-rgb), 0.9);
 }
@@ -13692,7 +13540,7 @@ body #user-sticker-picker .empty-sticker-tip {
 
 
 
-/* 閳光偓閳光偓 閹懍鑽嗙粚娲？妞ゅ爼鍎撮敍姘亯閺佺増鏋冪€涙绐￠梾蹇曢兇缂佺喐妲戦弳锟� + 閸旂姷鐭栭敍鍫濆箵閹哄寮挎潏鐟版嫲scale閿涘鏀㈤埞鈧� */
+/* 閳光偓閳光偓 閹懍鑽嗙粚娲？妞ゅ爼鍎撮敍姘亯閺佺増鏋冪€涙绐￠梾蹇曢兇缂佺喐妲戦弳锟  + 閸旂姷鐭栭敍鍫濆箵閹哄寮挎潏鐟版嫲scale閿涘鏀㈤埞鈧  */
 .cs-days-title,
 .cs-days-label,
 .cs-days-unit,
@@ -13706,23 +13554,23 @@ body #user-sticker-picker .empty-sticker-tip {
 .cs-days-line .cs-days-unit {
     display: inline-block;
 }
-/* 閺佹澘鐡ч弨鎯с亣閿涙矮绮�24px 閳拷 30px */
+/* 閺佹澘鐡ч弨鎯с亣閿涙矮绮 24px 閳拷 30px */
 .cs-days-num {
     font-size: 30px;
 }
 
-/* 閳光偓閳光偓 閹懍鑽嗙粚娲？妞よ埖鐖敍姘崇箲閸ョ偤鏁�/鐠佸墽鐤唅con 閸﹀棗鑸伴崡濠団偓蹇旀鎼达拷 + 妫版粏澹婄捄鐔洪兇缂佺喕铔� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 閹懍鑽嗙粚娲？妞よ埖鐖敍姘崇箲閸ョ偤鏁 /鐠佸墽鐤唅con 閸﹀棗鑸伴崡濠団偓蹇旀鎼达拷 + 妫版粏澹婄捄鐔洪兇缂佺喕铔  閳光偓閳光偓 */
 .cs-topbar .cs-icon-btn {
     background: rgba(var(--secondary-bg-rgb), 0.55);
     color: var(--text-primary);
 }
 
-/* 閳光偓閳光偓 pills 娑撳鏌熼梻纾嬬獩缂傗晛鐨痪锟�1/3閿涳拷14px閳拷9px閿涘绱濋柅鍌滄暏閹碘偓閺堝〖ab 閳光偓閳光偓 */
+/* 閳光偓閳光偓 pills 娑撳鏌熼梻纾嬬獩缂傗晛鐨痪锟 1/3閿涳拷14px閳拷9px閿涘绱濋柅鍌滄暏閹碘偓閺堝〖ab 閳光偓閳光偓 */
 .cs-pills-wrap {
     padding-bottom: 9px;
 }
 
-/* 閳光偓閳光偓 婢舵潙鍎氱亸蹇庣閻愮櫢绱濊箛鍐儲鐞涘瞼鐛庢稉鈧悙锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 婢舵潙鍎氱亸蹇庣閻愮櫢绱濊箛鍐儲鐞涘瞼鐛庢稉鈧悙锟  閳光偓閳光偓 */
 .cs-big-av {
     width: 68px;
     height: 68px;
@@ -13732,34 +13580,34 @@ body #user-sticker-picker .empty-sticker-tip {
     max-width: 248px; /* 閸橈拷300px閿涙盯鍘ら崥鍫濄仈閸嶅繒缂夌亸蹇ョ礉韫囧啳鐑︾痪澶哥瘍闂呭繋绠ｉ崣妯肩崕 */
 }
 
-/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅�
-   閻╃ǹ鍞� tab閿涙俺鍎楅弲顖氭禈濡€崇础娑撳娈戦崣顖濐潌閹傛叏婢讹拷
-   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅� */
+/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅 
+   閻╃ǹ鍞  tab閿涙俺鍎楅弲顖氭禈濡€崇础娑撳娈戦崣顖濐潌閹傛叏婢讹拷
+   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅  */
 
-/* 1. 閻╃ǹ鍞介棃銏℃緲閸旂姴绨抽敍宀冾唨閵嗗瞼娴夐崘锟�/閸ョ偞鏁圭粩娆嶁偓宄磚btab 濞撳懏娅氶崣顖濐潌閿涘牊妫� OSS 閺冩湹绡冮悽鐔告櫏閿涘矂娼伴弶鍨俺閼规彃鍑℃径鐔烘暏閿涳拷*/
+/* 1. 閻╃ǹ鍞介棃銏℃緲閸旂姴绨抽敍宀冾唨閵嗗瞼娴夐崘锟 /閸ョ偞鏁圭粩娆嶁偓宄磚btab 濞撳懏娅氶崣顖濐潌閿涘牊妫  OSS 閺冩湹绡冮悽鐔告櫏閿涘矂娼伴弶鍨俺閼规彃鍑℃径鐔烘暏閿涳拷*/
 #couple-space-page.cs-with-bg #cs-panel-album {
     background: rgba(var(--secondary-bg-rgb), 0.9);
 }
 
-/* 3. 閵嗗本鏌婂铏规祲閸愬被鈧秴宕遍悧锟� background 閸樼喎鈧厧鍤戞稊搴ㄢ偓蹇旀閿涘潊ccent 3%閿涘绱濋弨閫涜礋90%缁崵绮洪懝锟� */
+/* 3. 閵嗗本鏌婂铏规祲閸愬被鈧秴宕遍悧锟  background 閸樼喎鈧厧鍤戞稊搴ㄢ偓蹇旀閿涘潊ccent 3%閿涘绱濋弨閫涜礋90%缁崵绮洪懝锟  */
 #couple-space-page.cs-with-bg .al-new-card {
     background: rgba(var(--secondary-bg-rgb), 0.9);
 }
 
-/* 閳光偓閳光偓 韫囧啯鍎忛幍瀣閿涙俺鍎楅弲顖氭禈濡€崇础娑撳澧嶉張澶婂幢閻楋拷90%闁繑妲戞惔锟� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 韫囧啯鍎忛幍瀣閿涙俺鍎楅弲顖氭禈濡€崇础娑撳澧嶉張澶婂幢閻楋拷90%闁繑妲戞惔锟  閳光偓閳光偓 */
 #couple-space-page.cs-with-bg .cs-mood-card {
     background: rgba(var(--secondary-bg-rgb), 0.9);
 }
-/* 閺冦儱宸婚崡锛勫閸楁洜瀚悽锟� primary-bg-rgb閿涘牅绗岄崢鐔封偓闂寸箽閹镐椒绔撮懛杈剧礉閸欘亜濮為柅蹇旀鎼达讣绱�*/
+/* 閺冦儱宸婚崡锛勫閸楁洜瀚悽锟  primary-bg-rgb閿涘牅绗岄崢鐔封偓闂寸箽閹镐椒绔撮懛杈剧礉閸欘亜濮為柅蹇旀鎼达讣绱 */
 #couple-space-page.cs-with-bg #cs-mood-cal-card {
     background: rgba(var(--primary-bg-rgb), 0.9);
 }
 
-/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅�
-   缁绢亜搴烽弮锟� tab閿涙俺鍎楅弲顖氭禈濡€崇础娑撳娈戦崣顖濐潌閹傛叏婢讹拷
-   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅� */
+/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅 
+   缁绢亜搴烽弮锟  tab閿涙俺鍎楅弲顖氭禈濡€崇础娑撳娈戦崣顖濐潌閹傛叏婢讹拷
+   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅  */
 
-/* 閸ュ彞绔撮敍姘灙鐞涖劌宕遍悧锟� 90%閿涘牆鎯堟稉銈囶潚缁鐎烽惃鍕瑤閸欐ê褰夋担鎿勭礆*/
+/* 閸ュ彞绔撮敍姘灙鐞涖劌宕遍悧锟  90%閿涘牆鎯堟稉銈囶潚缁鐎烽惃鍕瑤閸欐ê褰夋担鎿勭礆*/
 #couple-space-page.cs-with-bg .ann-item-card {
     background: rgba(var(--secondary-bg-rgb), 0.9);
 }
@@ -13774,19 +13622,19 @@ body #user-sticker-picker .empty-sticker-tip {
 #couple-space-page.cs-with-bg .ann-detail-page {
     background: transparent;
 }
-/* 婢舵牗顢嬮敍鍫濄亣閸ユ儳宕遍敍锟�90% 閳ユ柡鈧拷 瀹稿弶婀� max-width:calc(100%-64px) 鐏炲懍鑵戦敍灞戒箯閸欏疇鍤滅敮锔炬殌閻э拷 */
+/* 婢舵牗顢嬮敍鍫濄亣閸ユ儳宕遍敍锟 90% 閳ユ柡鈧拷 瀹稿弶婀  max-width:calc(100%-64px) 鐏炲懍鑵戦敍灞戒箯閸欏疇鍤滅敮锔炬殌閻э拷 */
 #couple-space-page.cs-with-bg .ann-detail-card {
     background-color: rgba(var(--accent-color-rgb), 0.9);
 }
-/* 婢跺洦鏁炲鍡窗90% + 瀹革箑褰搁崘宥呭 36px margin閿涘奔濞囬崗鑸电槷婢舵牗顢嬮敍锟�32px margin閿涘鐛� */
+/* 婢跺洦鏁炲鍡窗90% + 瀹革箑褰搁崘宥呭 36px margin閿涘奔濞囬崗鑸电槷婢舵牗顢嬮敍锟 32px margin閿涘鐛  */
 #couple-space-page.cs-with-bg .ann-detail-remark {
     background: rgba(var(--secondary-bg-rgb), 0.9);
     margin-left: 36px;
     margin-right: 36px;
 }
 
-/* 閳光偓閳光偓 缁绢亜搴烽弮銉嚊閹懘銆夐柌宥堫啎鐠佲槄绱版稉澶婄湴鐎硅棄瀹崇仦鍌涱偧閿涘牐顩惄鏍у闂堛垻娈戠憴鍕灟閿涘鏀㈤埞鈧� */
-/* 婢舵牗顢嬮敍姝沶n-detail-body 娴ｆ粈璐熺€圭懓娅掗敍灞芥妇鐟欙拷 + 瀹革箑褰� 10px 鏉堢绐� */
+/* 閳光偓閳光偓 缁绢亜搴烽弮銉嚊閹懘銆夐柌宥堫啎鐠佲槄绱版稉澶婄湴鐎硅棄瀹崇仦鍌涱偧閿涘牐顩惄鏍у闂堛垻娈戠憴鍕灟閿涘鏀㈤埞鈧  */
+/* 婢舵牗顢嬮敍姝沶n-detail-body 娴ｆ粈璐熺€圭懓娅掗敍灞芥妇鐟欙拷 + 瀹革箑褰  10px 鏉堢绐  */
 #couple-space-page.cs-with-bg .ann-detail-body {
     background: rgba(var(--secondary-bg-rgb), 0.9);
     border-radius: 20px;
@@ -13798,51 +13646,51 @@ body #user-sticker-picker .empty-sticker-tip {
     max-width: calc(100% - 32px);
     background-color: rgba(var(--accent-color-rgb), 0.9);
 }
-/* 婢跺洦鏁炲鍡窗閸︼拷 body 閸愬懎顔愰崠鍝勪箯閸欏啿鎮� 8px margin閿涘奔绮欐禍搴☆樆濡楀棗鎷伴崶鎯у幢娑斿妫�
-   閻拷 primary-bg 娑撳骸顦诲锟� secondary-bg 瑜般垺鍨氭潪璇蹭簳閸栧搫鍨� */
+/* 婢跺洦鏁炲鍡窗閸︼拷 body 閸愬懎顔愰崠鍝勪箯閸欏啿鎮  8px margin閿涘奔绮欐禍搴☆樆濡楀棗鎷伴崶鎯у幢娑斿妫 
+   閻拷 primary-bg 娑撳骸顦诲锟  secondary-bg 瑜般垺鍨氭潪璇蹭簳閸栧搫鍨  */
 #couple-space-page.cs-with-bg .ann-detail-remark {
     background: rgba(var(--primary-bg-rgb), 0.9);
     margin-left: 8px;
     margin-right: 8px;
 }
 
-/* 閳光偓閳光偓 缁绢亜搴烽弮銉嚊閹懘銆夐敍姘樆濡楀棗宕岀痪褍鍩� ann-detail-page閿涘牐顩惄鏍у闂堛垼顫夐崚娆欑礆閳光偓閳光偓 */
-/* 婢舵牗顢嬮弨閫涜礋 ann-detail-page 閺堫剝闊╅敍瀹璭ft/right 缂傗晞绻� 10px閿涘苯瀵橀崥锟� topbar+body */
+/* 閳光偓閳光偓 缁绢亜搴烽弮銉嚊閹懘銆夐敍姘樆濡楀棗宕岀痪褍鍩  ann-detail-page閿涘牐顩惄鏍у闂堛垼顫夐崚娆欑礆閳光偓閳光偓 */
+/* 婢舵牗顢嬮弨閫涜礋 ann-detail-page 閺堫剝闊╅敍瀹璭ft/right 缂傗晞绻  10px閿涘苯瀵橀崥锟  topbar+body */
 #couple-space-page.cs-with-bg .ann-detail-page {
     background: rgba(var(--secondary-bg-rgb), 0.9);
     left: 10px;
     right: 10px;
     border-radius: 16px 16px 0 0;
 }
-/* body 闁插秶鐤嗛敍姘瑝閸愬秵澹欓幏鍛樆濡楀棜顫楅懝锟� */
+/* body 闁插秶鐤嗛敍姘瑝閸愬秵澹欓幏鍛樆濡楀棜顫楅懝锟  */
 #couple-space-page.cs-with-bg .ann-detail-body {
     background: transparent;
     border-radius: 0;
     margin: 0;
     padding: 4px 14px 20px;
 }
-/* 閸ユ儳宕遍敍姘槷婢跺洦鏁炵粣鍕剁礄calc(100%-48px) vs 婢跺洦鏁� 8px margin 閳拷 瀹革拷 32px閿涳拷*/
+/* 閸ユ儳宕遍敍姘槷婢跺洦鏁炵粣鍕剁礄calc(100%-48px) vs 婢跺洦鏁  8px margin 閳拷 瀹革拷 32px閿涳拷*/
 #couple-space-page.cs-with-bg .ann-detail-card {
     max-width: calc(100% - 48px);
     background-color: rgba(var(--accent-color-rgb), 0.9);
 }
-/* 婢跺洦鏁炲鍡窗8px margin閿涘苯顔旀禍搴℃禈閸椻槄绱濈粣鍕艾婢舵牗顢� */
+/* 婢跺洦鏁炲鍡窗8px margin閿涘苯顔旀禍搴℃禈閸椻槄绱濈粣鍕艾婢舵牗顢  */
 #couple-space-page.cs-with-bg .ann-detail-remark {
     background: rgba(var(--primary-bg-rgb), 0.9);
     margin-left: 8px;
     margin-right: 8px;
 }
 
-/* 閳光偓閳光偓 缁绢亜搴烽弮銉ュ灙鐞涱煉绱伴崡锛勫闂傜绐涚紓鈺佺毈閿涳拷10px 閳拷 6px閿涘鏀㈤埞鈧� */
+/* 閳光偓閳光偓 缁绢亜搴烽弮銉ュ灙鐞涱煉绱伴崡锛勫闂傜绐涚紓鈺佺毈閿涳拷10px 閳拷 6px閿涘鏀㈤埞鈧  */
 .ann-list-container {
     gap: 6px;
 }
 
-/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅�
-   缁绢亜搴烽弮銉х矎閼哄倷鎱ㄦ径锟�
-   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅� */
+/* 閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅 
+   缁绢亜搴烽弮銉х矎閼哄倷鎱ㄦ径锟 
+   閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅查埡鎰ㄦ櫜閳烘劏鏅  */
 
-/* issue2: 姒涙垼绔熸穱顔碱槻閳ユ柡鈧柨褰ч崷锟� .active 閺冨墎绮伴懗灞炬珯閿涘nactive 閺冩湹绗夎ぐ鍗炴惙閸掓銆冪憴鍡楁禈 */
+/* issue2: 姒涙垼绔熸穱顔碱槻閳ユ柡鈧柨褰ч崷锟  .active 閺冨墎绮伴懗灞炬珯閿涘nactive 閺冩湹绗夎ぐ鍗炴惙閸掓銆冪憴鍡楁禈 */
 #couple-space-page.cs-with-bg .ann-detail-page {
     background: transparent;
 }
@@ -13850,18 +13698,18 @@ body #user-sticker-picker .empty-sticker-tip {
     background: rgba(var(--secondary-bg-rgb), 0.9);
 }
 
-/* issue1: topbar 閹稿鎸冲Ο顏勬倻 padding 閸旂姴銇囬敍灞藉焼婢额亪娼潏锟� */
+/* issue1: topbar 閹稿鎸冲Ο顏勬倻 padding 閸旂姴銇囬敍灞藉焼婢额亪娼潏锟  */
 #couple-space-page.cs-with-bg .ann-detail-topbar {
     padding-left: 14px;
     padding-right: 14px;
 }
 
-/* issue1b: 閸ユ儳宕遍崘宥呯毈娑撯偓閻愬湱鍋� */
+/* issue1b: 閸ユ儳宕遍崘宥呯毈娑撯偓閻愬湱鍋  */
 #couple-space-page.cs-with-bg .ann-detail-card {
     max-width: calc(100% - 64px);
 }
 
-/* issue3: 閸掓銆冮崡锛勫90%闁繑妲戞惔锔肩礉閸旓拷 !important 绾喕绻氱憰鍡欐磰閿涘牆鎯堝〒鎰綁閸欐ü缍嬮敍锟�*/
+/* issue3: 閸掓銆冮崡锛勫90%闁繑妲戞惔锔肩礉閸旓拷 !important 绾喕绻氱憰鍡欐磰閿涘牆鎯堝〒鎰綁閸欐ü缍嬮敍锟 */
 #couple-space-page.cs-with-bg .ann-item-card {
     background: rgba(var(--secondary-bg-rgb), 0.9) !important;
 }
@@ -13872,12 +13720,12 @@ body #user-sticker-picker .empty-sticker-tip {
     background: linear-gradient(135deg, rgba(118,75,162,0.07) 0%, rgba(var(--secondary-bg-rgb), 0.9) 60%) !important;
 }
 
-/* issue4: 閸掓銆冮崡锛勫闂傜绐涢崘宥囩級鐏忓骏绱�6px 閳拷 4px閿涳拷*/
+/* issue4: 閸掓銆冮崡锛勫闂傜绐涢崘宥囩級鐏忓骏绱 6px 閳拷 4px閿涳拷*/
 .ann-list-container {
     gap: 4px;
 }
 
-/* 閳光偓閳光偓 ann-item-card 闁繑妲戞惔锔挎叏濮濓綇绱�0.9 閸︺劍绁懝韫瘜妫版ü绗呮潻鎴滄妧缁绢垳娅ч惇瀣╃瑝閸戠尨绱濋弨閫涜礋 0.75 閳光偓閳光偓 */
+/* 閳光偓閳光偓 ann-item-card 闁繑妲戞惔锔挎叏濮濓綇绱 0.9 閸︺劍绁懝韫瘜妫版ü绗呮潻鎴滄妧缁绢垳娅ч惇瀣╃瑝閸戠尨绱濋弨閫涜礋 0.75 閳光偓閳光偓 */
 #couple-space-page.cs-with-bg .ann-item-card {
     background: rgba(var(--secondary-bg-rgb), 0.75) !important;
 }
@@ -13893,9 +13741,9 @@ body #user-sticker-picker .empty-sticker-tip {
     gap: 2px;
 }
 
-/* 閳光偓閳光偓 缁绢亜搴烽弮銉ュ灙鐞涖劌宕遍悧鍥偓蹇旀鎼达妇绮撻弸浣锋叏婢跺稄绱�
-   鐎圭偤妾猾璇叉倳閺勶拷 ann-list-row 閸滐拷 ann-pinned-card閿涘牅绗夐弰锟� ann-item-card閿涳拷
-   娑撴棁鍎楅弲顖氬晸閸︼拷 inline style閿涘苯绻€妞よ崵鏁� !important 鐟曞棛娲� 閳光偓閳光偓 */
+/* 閳光偓閳光偓 缁绢亜搴烽弮銉ュ灙鐞涖劌宕遍悧鍥偓蹇旀鎼达妇绮撻弸浣锋叏婢跺稄绱 
+   鐎圭偤妾猾璇叉倳閺勶拷 ann-list-row 閸滐拷 ann-pinned-card閿涘牅绗夐弰锟  ann-item-card閿涳拷
+   娑撴棁鍎楅弲顖氬晸閸︼拷 inline style閿涘苯绻€妞よ崵鏁  !important 鐟曞棛娲  閳光偓閳光偓 */
 #couple-space-page.cs-with-bg .ann-list-row,
 #couple-space-page.cs-with-bg .ann-pinned-card {
     background: rgba(var(--secondary-bg-rgb), 0.75) !important;
@@ -13910,7 +13758,7 @@ body #user-sticker-picker .empty-sticker-tip {
     gap: 2px;
 }
 
-/* 閳光偓閳光偓 閼卞﹤銇夌拋鏉跨秿"鐠哄疇娴嗛崚鐗堢厙閺夆剝绉烽幁锟�+閸欏苯鎮滃ù蹇氼潔閸樺棗褰�"閸旂喕鍏橀弬鏉款杻閺嶅嘲绱￠敍鍫濆涧鏉╄棄濮為敍灞肩瑝閺€鐟板З娑撳﹪娼版禒璁崇秿閸樼喐婀佺憴鍕灟閿涘鏀㈤埞鈧� */
+/* 閳光偓閳光偓 閼卞﹤銇夌拋鏉跨秿"鐠哄疇娴嗛崚鐗堢厙閺夆剝绉烽幁锟 +閸欏苯鎮滃ù蹇氼潔閸樺棗褰 "閸旂喕鍏橀弬鏉款杻閺嶅嘲绱￠敍鍫濆涧鏉╄棄濮為敍灞肩瑝閺€鐟板З娑撳﹪娼版禒璁崇秿閸樼喐婀佺憴鍕灟閿涘鏀㈤埞鈧  */
 .future-loader {
     position: absolute;
     bottom: 10px;
