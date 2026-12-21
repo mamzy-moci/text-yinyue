@@ -16,6 +16,8 @@ const PRECACHE = [
   "./css/styles.css",
   "./css/survey.css",
   "./css/throw-egg.css",
+  "./js/music-adapter.js",
+  "./js/features/music-player.js",
   "./js/app.js",
   "./js/backup-engine.js",
   "./js/cloud-media-migration.js",
