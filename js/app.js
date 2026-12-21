@@ -55,9 +55,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateLoader('正在渲染我们的世界...', '70%');
         
         await Promise.allSettled([
-            safeAwait(initializeRandomUI?.()),
-            safeAwait(initMusicPlayer?.())
-        ]);
+    safeAwait(initializeRandomUI?.())
+]);
 
         setInterval(checkStatusChange, 60000);
 
