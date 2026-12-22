@@ -23,6 +23,7 @@ let currentId = null;
 let mode = 'list';         // list / shuffle / single
 let audio = null;
 let progressTimer = null;
+let floatForceShow = false;   // 手动强制显示悬浮窗（没歌也能显示）
 let floatClosed = false;   // 悬浮小框手动收起
 let floatMin = false;      // 悬浮小框是否处于最小（最初版最小单行小框）状态
 let floatHideByWidget = false; // 桌面小组件触发播放时抑制悬浮小框自动唤出（小组件本身就是控制器，避免重复弹出）
@@ -104,14 +105,12 @@ playlists.unshift({ id: 'spl_default', name: '默认歌单', createdAt: Date.now
 library.forEach(m => {
 if (!m || !m.neteaseId) return;
 const seedId = String(m.neteaseId);
-const isSeed = (seedId === '2613048732' || seedId === '27538343');
 const target = neteaseMetingUrl(seedId);
 const hasOldOuterUrl = m.url && /music\.163\.com\/song\/media\/outer\/url/i.test(m.url);
-if (hasOldOuterUrl || (isSeed && (m.url !== target || m.source !== 'url'))) {
+if (hasOldOuterUrl) {
 m.url = target;
 m.source = 'url';
 saveLibrary();
-if (isSeed) { try { if (window.idbDelete) window.idbDelete(MUSIC_PREFIX + ':music-file:' + m.id); } catch (e) {} }
 }
 });
 {
@@ -2812,7 +2811,7 @@ function renderFloat() {
 const el = document.getElementById('sm-float');
 if (!el) return;
 const m = findTrack(currentId);
-el.hidden = !(settings.floatEn && !floatClosed && currentId && audio && m) || floatHideByWidget || floatOwnSurfaceShown();
+el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId && audio && m))) || floatHideByWidget || floatOwnSurfaceShown();
 if (!el.hidden) clampFloatPos(); // #994：可见这一次确保位置在当前视口内
 applyFloatMin();
 if (!m) return;
@@ -3730,6 +3729,10 @@ if (m) setWidgetCover(m);
 });
 }
 window.__openMusicSettings = openSettings;
+window.__showMusicFloat = function () {
+  floatForceShow = true;
+  renderFloat();
+};
 function bindWidget() {
 const playBtn = document.getElementById('mw-play');
 const prevBtn = document.getElementById('mw-prev');
@@ -3881,37 +3884,7 @@ renderFloat();
 }
 function bootMusic() {
 loadAll();
-{
-const known = { 2613048732: { name: 'Moonlit Dream', artist: 'DLSS · shell（月光梦）', cover: 'https://p2.music.126.net/cXuoNwFzgFoQF7bGvC2mIQ==/109951169832660411.jpg' }, 27538343: { name: 'Baby', artist: 'EXO-K', cover: '' } };
-let changed = false;
-const before = library.length;
-library = library.filter(m => !(m.playlistId === 'spl_default' && (m.neteaseId === '28815250' || m.neteaseId === '2064961530')));
-if (library.length !== before) changed = true;
-library.forEach(m => {
-if (m.playlistId === 'spl_default' && m.neteaseId) {
-const k = known[m.neteaseId];
-if (k && (!m.name || m.name.indexOf('网易云音乐-') === 0)) {
-m.name = k.name; m.artist = k.artist; changed = true;
-}
-if (k && k.cover && !m.cover) { m.cover = k.cover; changed = true; }
-}
-});
-if (changed) saveLibrary();
-library.forEach(m => {
-if (m.playlistId === 'spl_default' && m.neteaseId && m.name && m.name.indexOf('网易云音乐-') === 0) {
-fetchNeteaseInfo(String(m.neteaseId), (info) => {
-const mm = findTrack(m.id);
-if (mm && info && info.name) {
-mm.name = info.name;
-if (info.artist) mm.artist = info.artist;
-if (info.duration && !mm.duration) mm.duration = info.duration;
-saveLibrary();
-renderPage();
-}
-});
-}
-});
-}
+
 renderPage();
 probeAllMissingDurations();
 }
