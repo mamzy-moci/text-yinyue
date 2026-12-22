@@ -1772,7 +1772,7 @@ const musicToggle = document.getElementById('music-player-toggle');
 if (musicToggle) {
     musicToggle.addEventListener('click', () => {
         hideModal(DOMElements.advancedModal.modal);
-        if (typeof window.__openMusicSettings === 'function') window.__openMusicSettings();
+        if (typeof window.__showMusicFloat === 'function') window.__showMusicFloat();
     });
 }
     const annToggleBtn = document.getElementById('ann-toggle-btn');
