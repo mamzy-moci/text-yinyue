@@ -3861,6 +3861,7 @@ if (nextBtn) nextBtn.addEventListener('click', () => next());
 const queueBtn = document.getElementById('sm-queue');
 if (queueBtn) queueBtn.addEventListener('click', openQueuePanel);
 function bindFloatButtons() {
+console.log('[DBG] bindFloatButtons, fPlay=', !!document.getElementById('sm-f-play'), 'fCollapse=', !!document.getElementById('sm-f-collapse'));
 const fPlay = document.getElementById('sm-f-play');
 if (fPlay) fPlay.addEventListener('click', () => toggle());
 const fPrev = document.getElementById('sm-f-prev');
