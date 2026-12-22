@@ -3737,6 +3737,7 @@ function bindWidget() {
 console.log('[DBG] bindWidget 执行了');
 const playBtn = document.getElementById('mw-play');
 const prevBtn = document.getElementById('mw-prev');
+console.log('[DBG] prevBtn:', !!prevBtn, 'sm-f-prev:', !!document.getElementById('sm-f-prev'));
 const nextBtn = document.getElementById('mw-next');
 const heartBtn = document.getElementById('mw-heart');
 const modeBtn = document.getElementById('mw-mode');
