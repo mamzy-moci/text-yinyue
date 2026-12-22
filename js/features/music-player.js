@@ -3863,7 +3863,7 @@ if (queueBtn) queueBtn.addEventListener('click', openQueuePanel);
 function bindFloatButtons() {
 console.log('[DBG] bindFloatButtons, fPlay=', !!document.getElementById('sm-f-play'), 'fCollapse=', !!document.getElementById('sm-f-collapse'));
 const fPlay = document.getElementById('sm-f-play');
-if (fPlay) fPlay.addEventListener('click', () => toggle());
+if (fPlay) fPlay.addEventListener('click', () => { console.log('[DBG] fPlay 点击'); toggle(); });
 const fPrev = document.getElementById('sm-f-prev');
 if (fPrev) fPrev.addEventListener('click', () => prev());
 const fNext = document.getElementById('sm-f-next');
