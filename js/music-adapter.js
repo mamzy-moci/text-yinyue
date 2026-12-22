@@ -78,6 +78,26 @@
   // openTCPanel(title, html) —— 自建动态 modal，复用 chat-main 的 modal 样式
   window.openTCPanel = function (title, html, opts) {
     opts = opts || {};
+var _mask = document.getElementById('tc-mask');
+if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask.style.cssText = 'display:none;'; document.body.appendChild(_mask); }
+    if (!_mask._wired) {
+      _mask._wired = true;
+      try {
+        Object.defineProperty(_mask, 'hidden', {
+          configurable: true,
+          get: function () { return this._hidden === true; },
+          set: function (v) {
+            this._hidden = !!v;
+            if (v) {
+              document.querySelectorAll('.tc-panel-modal').forEach(function (w) {
+                try { if (typeof window.hideModal === 'function') window.hideModal(w); } catch (e) {}
+                setTimeout(function () { try { w.remove(); } catch (e) {} }, 320);
+              });
+            }
+          }
+        });
+      } catch (e) {}
+    }
     var id = opts.id || ('tc-panel-' + Date.now());
     var old = document.getElementById(id);
     if (old) { try { if (typeof window.hideModal === 'function') window.hideModal(old); } catch (e) {} old.remove(); }
