@@ -3734,6 +3734,7 @@ window.__showMusicFloat = function () {
   renderFloat();
 };
 function bindWidget() {
+console.log('[DBG] bindWidget 执行了');
 const playBtn = document.getElementById('mw-play');
 const prevBtn = document.getElementById('mw-prev');
 const nextBtn = document.getElementById('mw-next');
