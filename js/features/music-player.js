@@ -3860,6 +3860,7 @@ const nextBtn = document.getElementById('sm-next');
 if (nextBtn) nextBtn.addEventListener('click', () => next());
 const queueBtn = document.getElementById('sm-queue');
 if (queueBtn) queueBtn.addEventListener('click', openQueuePanel);
+function bindFloatButtons() {
 const fPlay = document.getElementById('sm-f-play');
 if (fPlay) fPlay.addEventListener('click', () => toggle());
 const fPrev = document.getElementById('sm-f-prev');
@@ -3874,6 +3875,9 @@ const fMiniExpand = document.getElementById('sm-f-mini-expand');
 if (fMiniExpand) fMiniExpand.addEventListener('click', toggleFloatMin);
 const fMiniPlay = document.getElementById('sm-f-mini-play');
 if (fMiniPlay) fMiniPlay.addEventListener('click', () => toggle());
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFloatButtons);
+else bindFloatButtons();
 const fToggle = document.getElementById('music-float-en');
 if (fToggle) {
 fToggle.addEventListener('change', () => {
