@@ -3730,7 +3730,7 @@ if (m) setWidgetCover(m);
 }
 window.__openMusicSettings = openSettings;
 window.__showMusicFloat = function () {
-  floatForceShow = true;
+  floatForceShow = !floatForceShow;
   renderFloat();
 };
 function bindWidget() {
@@ -3888,8 +3888,11 @@ loadAll();
 renderPage();
 probeAllMissingDurations();
 }
-setupFloatDrag();
-bindWidget();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () { setupFloatDrag(); bindWidget(); });
+} else {
+  setupFloatDrag(); bindWidget();
+}
 if (window.__mochiDataReady) {
 bootMusic();
 } else {
