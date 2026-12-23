@@ -3,14 +3,17 @@
 const MUSIC_PREFIX = 'xy-home-v2:default';
 const store = window.storeFor('default');
 function toast(msg) {
-console.log('[DBG] toast:', msg);
-let t = document.getElementById('cc-toast');
-if (!t) { t = document.createElement('div'); t.id = 'cc-toast'; document.body.appendChild(t); }
-t.textContent = msg;
-t.className = 'cc-toast'; void t.offsetWidth; t.className = 'cc-toast show';
-t.style.opacity = '';
-clearTimeout(t._timer);
-t._timer = setTimeout(() => { t.className = 'cc-toast'; }, 2000);
+  let t = document.getElementById('cc-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'cc-toast';
+    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;z-index:99999;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80%;text-align:center;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2000);
 }
 let library = [];          // {id,name,artist,url,source,duration,playlistId,addedAt}
 let playlists = [];        // {id,name,createdAt}
