@@ -3,6 +3,7 @@
 const MUSIC_PREFIX = 'xy-home-v2:default';
 const store = window.storeFor('default');
 function toast(msg) {
+console.log('[DBG] toast:', msg);
 let t = document.getElementById('cc-toast');
 if (!t) { t = document.createElement('div'); t.id = 'cc-toast'; document.body.appendChild(t); }
 t.textContent = msg;
