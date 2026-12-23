@@ -2373,6 +2373,7 @@ if (fDur) fDur.textContent = fmtDur(audio.duration);
 }, 500);
 }
 function toggle(fromWidget) {
+console.log('[DBG] toggle, audio=', !!audio, 'currentId=', currentId, 'libLen=', library.length);
 markFloatSource(fromWidget);
 if (!audio || !currentId) {
 const songs = library.filter(m => !m.playlistId || m.playlistId === 'default');
