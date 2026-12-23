@@ -3841,6 +3841,7 @@ if (curTab === 'favta') renderTaFavList();
 if (curTab === 'his') renderHistory();
 });
 });
+function bindMusicButtons() {
 const upBtn = document.getElementById('music-upload');
 if (upBtn) upBtn.addEventListener('click', triggerUpload);
 const urlBtn = document.getElementById('music-add-url');
@@ -3865,6 +3866,9 @@ const nextBtn = document.getElementById('sm-next');
 if (nextBtn) nextBtn.addEventListener('click', () => next());
 const queueBtn = document.getElementById('sm-queue');
 if (queueBtn) queueBtn.addEventListener('click', openQueuePanel);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMusicButtons);
+else bindMusicButtons();
 function bindFloatButtons() {
 console.log('[DBG] bindFloatButtons, fPlay=', !!document.getElementById('sm-f-play'), 'fCollapse=', !!document.getElementById('sm-f-collapse'));
 const fPlay = document.getElementById('sm-f-play');
@@ -3885,6 +3889,8 @@ const fMiniPlay = document.getElementById('sm-f-mini-play');
 if (fMiniPlay) fMiniPlay.addEventListener('click', () => toggle());
 }
 function openMusicPage() {
+var closeBtn = document.getElementById('music-modal-close');
+if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventListener('click', function(){ var mm=document.getElementById('music-modal'); if (mm && typeof window.hideModal === 'function') window.hideModal(mm); }); }
   var mm = document.getElementById('music-modal');
   if (mm) { if (typeof window.showModal === 'function') window.showModal(mm); else mm.style.display = 'flex'; }
   try { if (typeof renderPage === 'function') renderPage(); } catch (e) {}
