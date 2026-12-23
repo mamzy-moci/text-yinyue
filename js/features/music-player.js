@@ -3876,11 +3876,18 @@ if (fNext) fNext.addEventListener('click', () => next());
 const fQueue = document.getElementById('sm-f-queue');
 if (fQueue) fQueue.addEventListener('click', openQueuePanel);
 const fCollapse = document.getElementById('sm-f-collapse');
+const fExpand = document.getElementById('sm-f-expand');
+if (fExpand) fExpand.addEventListener('click', openMusicPage);
 if (fCollapse) fCollapse.addEventListener('click', toggleFloatMin);
 const fMiniExpand = document.getElementById('sm-f-mini-expand');
 if (fMiniExpand) fMiniExpand.addEventListener('click', toggleFloatMin);
 const fMiniPlay = document.getElementById('sm-f-mini-play');
 if (fMiniPlay) fMiniPlay.addEventListener('click', () => toggle());
+}
+function openMusicPage() {
+  var mm = document.getElementById('music-modal');
+  if (mm) { if (typeof window.showModal === 'function') window.showModal(mm); else mm.style.display = 'flex'; }
+  try { if (typeof renderPage === 'function') renderPage(); } catch (e) {}
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFloatButtons);
 else bindFloatButtons();
