@@ -195,7 +195,7 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
   window.musicHoldForCall = function () { return false; }; // 通话暂停音乐：先兜底 false
 
   // ========== 文件选择 ==========
-  window.mochiFilePick = function (opts) {
+    window.mochiFilePick = function (opts) {
     opts = opts || {};
     return new Promise(function (resolve) {
       var input = document.createElement('input');
@@ -207,6 +207,7 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
       input.onchange = function () {
         var files = input.files ? Array.prototype.slice.call(input.files) : [];
         input.remove();
+        if (typeof opts.onFiles === 'function') { try { opts.onFiles(files); } catch (e) {} }
         resolve(opts.multiple ? files : (files[0] || null));
       };
       input.click();
