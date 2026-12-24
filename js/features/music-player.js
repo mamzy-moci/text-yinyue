@@ -2812,6 +2812,7 @@ el.style.top = y + 'px';
 store.set('music-float-pos', JSON.stringify({ left: el.style.left, top: el.style.top }));
 } catch (e) {}
 }
+window.__renderFloat = renderFloat;
 function renderFloat() {
 const el = document.getElementById('sm-float');
 if (!el) return;
