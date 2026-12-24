@@ -2782,7 +2782,7 @@ syncPlayIcons(audio && !audio.paused);
 }
 function floatOwnSurfaceShown() {
 try {
-const musicPage = document.getElementById('page-music');
+const musicPage = document.getElementById('music-modal');
 if (musicPage && !musicPage.hidden) return true;
 const phonePage = document.getElementById('page-phone');
 if (!phonePage || phonePage.hidden) return false;
@@ -2832,7 +2832,7 @@ if (fCur) fCur.textContent = '00:00';
 syncPlayIcons(audio && !audio.paused);
 syncHeartIcons();
 }
-['page-phone', 'page-music'].forEach(function (id) {
+['page-phone', 'music-modal'].forEach(function (id) {
 const p = document.getElementById(id);
 if (!p || typeof MutationObserver === 'undefined') return;
 try {
@@ -3028,7 +3028,7 @@ toast('已取消收藏');
 });
 }
 function syncTaFavTab() {
-const tab = document.querySelector('#page-music .fav-tab[data-mtab="favta"]');
+const tab = document.querySelector('#music-modal .fav-tab[data-mtab="favta"]');
 if (tab) tab.textContent = partnerName() + '的收藏';
 }
 function setupFloatDrag() {
@@ -3810,7 +3810,7 @@ const wArtist = document.getElementById('mw-artist');
 if (wArtist && !currentId) wArtist.textContent = '音乐';
 }
 const musicApp = document.querySelector('.app[data-app="music"]');
-const musicPage = document.getElementById('page-music');
+const musicPage = document.getElementById('music-modal');
 if (musicApp && musicPage) {
 musicApp.addEventListener('click', () => {
 const editing = Array.from(document.querySelectorAll('.app-grid')).some(g => g.classList.contains('editing'));
@@ -3830,11 +3830,11 @@ const home = document.getElementById('page-phone');
 if (home) home.hidden = false;
 });
 }
-document.querySelectorAll('#page-music .fav-tab').forEach(tab => {
+document.querySelectorAll('#music-modal .fav-tab').forEach(tab => {
 tab.addEventListener('click', () => {
 curTab = tab.dataset.mtab;
-document.querySelectorAll('#page-music .fav-tab').forEach(x => x.classList.toggle('sel', x === tab));
-document.querySelectorAll('#page-music .cal-card').forEach(c => { c.hidden = c.dataset.mpanel !== curTab; });
+document.querySelectorAll('#music-modal .fav-tab').forEach(x => x.classList.toggle('sel', x === tab));
+document.querySelectorAll('#music-modal .cal-card').forEach(c => { c.hidden = c.dataset.mpanel !== curTab; });
 if (curTab === 'pl') renderPlaylists();
 if (curTab === 'fav') renderFavList();
 if (curTab === 'favta') renderTaFavList();
