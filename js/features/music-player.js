@@ -2781,14 +2781,7 @@ applyFloatMin();
 syncPlayIcons(audio && !audio.paused);
 }
 function floatOwnSurfaceShown() {
-try {
-const musicPage = document.getElementById('music-modal');
-if (musicPage && !musicPage.hidden) return true;
-const phonePage = document.getElementById('page-phone');
-if (!phonePage || phonePage.hidden) return false;
-const w = document.getElementById('music-widget');
-return !!(w && w.offsetParent !== null);
-} catch (e) { return false; }
+return false;
 }
 let floatClampSig = '';
 function clampFloatPos() {
