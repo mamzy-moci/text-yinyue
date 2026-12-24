@@ -825,12 +825,7 @@ window.openTCPanel('添加本地音乐', '' +
 '</div>' +
 '<div class="mail-actions"><button class="cc-tool" id="sm-local-cancel">取消</button><button class="cc-tool" id="sm-local-ok">选择文件上传</button></div>');
 document.getElementById('sm-local-cancel').addEventListener('click', () => { document.getElementById('tc-mask').hidden = true; });
-try {
-if (window.mochiFilePickDoor) window.mochiFilePickDoor(document.getElementById('sm-local-ok'), {
-id: 'mochi-door-sm-local-ok', owner: 'mochi-music-local-pick',
-accept: 'audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac', multiple: true, veto: 1,
-});
-} catch (eD) {}
+
 document.getElementById('sm-local-ok').addEventListener('click', () => {
 resolveTargetPlSel('sm-local-pl', (pid) => {
 localPlId = pid || 'default';
@@ -932,6 +927,10 @@ toDataUrl(saveStrFallback);
 const next = function () {
 if (idx >= list.length) { done(); return; }
 const file = list[idx++];
+if (library.some(m => m.name === file.name.replace(/\.[^.]+$/, '') && m.source === 'local')) {
+  toast('「' + file.name.replace(/\.[^.]+$/, '') + '」已在音乐库，已跳过');
+  next(); return;
+}
 if (file.size > 50 * 1024 * 1024) { toast('「' + file.name + '」超过 50MB，已跳过'); next(); return; }
 readFile(file, function (buf) {
 console.log('[DBG] readFile 回调, buf=', buf ? (buf.byteLength || buf.length) : 'null');
