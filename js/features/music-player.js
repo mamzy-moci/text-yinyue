@@ -874,6 +874,7 @@ if (!list.length) return;
 toast('正在上传 ' + list.length + ' 首音乐…');
 let idx = 0;
 let probeBad = 0; // #700：导入时浏览器就解不动的文件数（加密格式/编码不支持）
+console.log('[DBG] uploadFiles 开始循环, idx=', idx, 'listLen=', list.length);
 const done = () => {
 saveLibrary(); renderPage();
 if (probeBad) toast('已上传 ' + list.length + ' 首音乐，其中 ' + probeBad + ' 首本机浏览器可能放不了（加密格式或编码不支持）——放不了的建议转成 mp3 再重新上传');
@@ -933,6 +934,7 @@ if (idx >= list.length) { done(); return; }
 const file = list[idx++];
 if (file.size > 50 * 1024 * 1024) { toast('「' + file.name + '」超过 50MB，已跳过'); next(); return; }
 readFile(file, function (buf) {
+console.log('[DBG] readFile 回调, buf=', buf ? (buf.byteLength || buf.length) : 'null');
 const id = 'sm_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
 const name = file.name.replace(/\.[^.]+$/, '');
 const item = { id: id, name: name, artist: '', url: '', source: 'local', duration: 0, playlistId: localPlId || 'default', addedAt: Date.now() };
