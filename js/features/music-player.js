@@ -838,6 +838,7 @@ document.getElementById('tc-mask').hidden = true;
 window.mochiFilePick({
 id: 'mochi-music-local-pick', accept: 'audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac', multiple: true,
 onFiles: (files) => {
+console.log('[DBG] onFiles 收到文件数=', files.length);
 if (!files.length) { toast('没有取到音频文件，请再选一次'); return; }
 uploadFiles(files);
 }
