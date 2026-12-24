@@ -868,6 +868,7 @@ function localFileMime(file, buf) {
 return sniffAudioMime(buf) || file.type || mimeFromName(file.name) || 'audio/mpeg';
 }
 function uploadFiles(files) {
+console.log('[DBG] uploadFiles 收到', files.length);
 const list = Array.from(files);
 if (!list.length) return;
 toast('正在上传 ' + list.length + ' 首音乐…');
