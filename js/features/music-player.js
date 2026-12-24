@@ -3828,6 +3828,8 @@ const home = document.getElementById('page-phone');
 if (home) home.hidden = false;
 });
 }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindTabs); else bindTabs();
+function bindTabs() {
 document.querySelectorAll('#music-modal .fav-tab').forEach(tab => {
 tab.addEventListener('click', () => {
 curTab = tab.dataset.mtab;
@@ -3838,7 +3840,9 @@ if (curTab === 'fav') renderFavList();
 if (curTab === 'favta') renderTaFavList();
 if (curTab === 'his') renderHistory();
 });
+
 });
+}
 function bindMusicButtons() {
 const upBtn = document.getElementById('music-upload');
 if (upBtn) upBtn.addEventListener('click', triggerUpload);
@@ -3895,16 +3899,7 @@ if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventLis
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFloatButtons);
 else bindFloatButtons();
-const fToggle = document.getElementById('music-float-en');
-if (fToggle) {
-fToggle.addEventListener('change', () => {
-settings.floatEn = fToggle.checked;
-floatClosed = false;
-floatHideByWidget = false; // 用户显式操作悬浮小窗开关 → 清除小组件抑制
-saveSettings();
-renderFloat();
-});
-}
+
 function bootMusic() {
 loadAll();
 
