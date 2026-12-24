@@ -2817,6 +2817,7 @@ function renderFloat() {
 const el = document.getElementById('sm-float');
 if (!el) return;
 const m = findTrack(currentId);
+console.log('[DBG] floatEn=', settings.floatEn, 'floatClosed=', floatClosed, 'floatForceShow=', floatForceShow, 'hideByWidget=', floatHideByWidget, 'ownSurface=', floatOwnSurfaceShown());
 el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId && audio && m))) || floatHideByWidget || floatOwnSurfaceShown();
 if (!el.hidden) clampFloatPos(); // #994：可见这一次确保位置在当前视口内
 applyFloatMin();
