@@ -2865,7 +2865,6 @@ renderFavList();
 return i < 0;
 }
 function syncHeartIcons() {
-console.log('[DBG] syncHeartIcons liked=', liked, 'm=', !!m);
 const m = findTrack(currentId);
 const liked = m ? isFav(m.id) : false;
 const hb = document.getElementById('mw-heart');
