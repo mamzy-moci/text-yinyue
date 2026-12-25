@@ -93,6 +93,7 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
                 try { if (typeof window.hideModal === 'function') window.hideModal(w); } catch (e) {}
                 setTimeout(function () { try { w.remove(); } catch (e) {} }, 320);
               });
+              try { var fl = document.getElementById('sm-float'); if (fl && window.__floatForceShowBeforePanel) { window.__floatForceShowBeforePanel = false; if (typeof window.__renderFloat === 'function') window.__renderFloat(); } } catch (e) {}
             }
           }
         });
@@ -101,7 +102,13 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
     var id = opts.id || ('tc-panel-' + Date.now());
     var old = document.getElementById(id);
     if (old) { try { if (typeof window.hideModal === 'function') window.hideModal(old); } catch (e) {} old.remove(); }
-
+    try {
+      var fl = document.getElementById('sm-float');
+      if (fl && !fl.hidden) {
+        window.__floatForceShowBeforePanel = true;
+        fl.hidden = true;
+      }
+    } catch (e) {}
     var wrap = document.createElement('div');
     wrap.id = id;
     wrap.className = 'modal tc-panel-modal';
