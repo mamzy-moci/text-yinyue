@@ -453,3 +453,11 @@ background: var(--dark-hover);
 .sm-f-expand:hover { background:rgba(0,0,0,.06); color:#555; }
 [data-theme="dark"] .sm-f-expand { color:#9a9a9a; }
 [data-theme="dark"] .sm-f-expand:hover { background:var(--dark-hover); color:#ddd; }
+.sm-f-mini { display:flex; align-items:center; gap:6px; overflow:hidden; }
+.sm-f-mini-name { flex:1; min-width:0; overflow:hidden; white-space:nowrap; }
+.sm-f-mini-name-inner { display:inline-block; white-space:nowrap; padding-left:0; }
+.sm-f-mini-name-inner.scroll { animation: smMarquee 9s linear infinite; padding-left:100%; }
+@keyframes smMarquee { 0% { transform:translateX(0); } 100% { transform:translateX(-100%); } }
+.sm-f-mini-lib { flex-shrink:0; width:20px; height:20px; display:flex; align-items:center; justify-content:center; border:none; background:transparent; color:#999; cursor:pointer; border-radius:6px; }
+.sm-f-mini-lib:hover { background:rgba(0,0,0,.06); color:#555; }
+.sm-f-mini-expand { flex-shrink:0; }
