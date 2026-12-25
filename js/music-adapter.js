@@ -99,12 +99,10 @@ console.log('[DBG] tc-mask setter v=', v, 'beforePanel=', window.__floatForceSho
     var id = opts.id || ('tc-panel-' + Date.now());
     var old = document.getElementById(id);
     if (old) { try { if (typeof window.hideModal === 'function') window.hideModal(old); } catch (e) {} old.remove(); }
-    try {
+        try {
       var fl = document.getElementById('sm-float');
-      if (fl && !fl.hidden) {
-        window.__floatForceShowBeforePanel = true;
-        fl.hidden = true;
-      }
+      window.__floatForceShowBeforePanel = true;
+      if (fl) fl.hidden = true;
     } catch (e) {}
     var wrap = document.createElement('div');
     wrap.id = id;
