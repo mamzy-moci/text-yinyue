@@ -83,6 +83,7 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
           configurable: true,
           get: function () { return this._hidden === true; },
           set: function (v) {
+console.log('[DBG] tc-mask setter v=', v, 'beforePanel=', window.__floatForceShowBeforePanel);
             this._hidden = !!v;
             if (v) {
               document.querySelectorAll('.tc-panel-modal').forEach(function (w) {
