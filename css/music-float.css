@@ -463,3 +463,7 @@ background: var(--dark-hover);
 .sm-f-mini-expand { flex-shrink:0; }
 .sm-f-mini { display:none; }
 .sm-float.min .sm-f-mini { display:flex; }
+.music-batch-bar { position:fixed; left:0; right:0; bottom:0; z-index:9998; display:flex; align-items:center; gap:8px; padding:10px 14px; background:rgba(255,255,255,.97); border-top:1px solid rgba(0,0,0,.08); box-shadow:0 -4px 16px rgba(0,0,0,.08); }
+.music-batch-count { flex:1; font-size:12px; color:#555; }
+.music-batch-btn { padding:7px 14px; border-radius:10px; border:1px solid rgba(0,0,0,.12); background:transparent; font-size:12px; color:#333; cursor:pointer; }
+.music-batch-btn.music-batch-del { background:#111; color:#fff; border-color:#111; }
