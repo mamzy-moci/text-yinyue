@@ -467,3 +467,4 @@ background: var(--dark-hover);
 .music-batch-count { flex:1; font-size:12px; color:#555; }
 .music-batch-btn { padding:7px 14px; border-radius:10px; border:1px solid rgba(0,0,0,.12); background:transparent; font-size:12px; color:#333; cursor:pointer; }
 .music-batch-btn.music-batch-del { background:#111; color:#fff; border-color:#111; }
+.music-batch-bar[hidden] { display:none !important; }
