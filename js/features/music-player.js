@@ -41,7 +41,7 @@ let failMap = {};          // 连续播放失败计数（songId→次数），�
 const localBlobCache = {};
 function loadArr(k) { try { const v = JSON.parse(store.get(k) || 'null'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
 function saveArr(k, a) { store.set(k, JSON.stringify(a)); }
-function partnerName() { var v = null; try { v = window.activeStore().get('lbl-partner'); if (v && typeof v.then === 'function') v = null; } catch (e) {} if (v) return v; try { if (typeof settings !== 'undefined' && settings && settings._partnerName) return settings._partnerName; } catch (e) {} try { var cs = (typeof chatSettings !== 'undefined' ? chatSettings : (window.chatSettings || null)); if (cs && cs.partnerName) return cs.partnerName; } catch (e) {} try { var ls = localStorage.getItem('CHAT_APP_V3_' + (typeof SESSION_ID !== 'undefined' ? SESSION_ID : '') + '_chatSettings'); if (ls) { var o = JSON.parse(ls); if (o && o.partnerName) return o.partnerName; } } catch (e) {} return 'TA'; }
+function partnerName() { var el = document.getElementById('partner-name'); if (el && el.textContent && el.textContent.trim()) return el.textContent.trim(); return 'TA'; }
 function findTrack(id) { return library.find(m => m.id === id) || null; }
 function fmtDur(sec) {
 if (isNaN(sec) || sec < 0) return '00:00';
