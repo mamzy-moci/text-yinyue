@@ -41,7 +41,7 @@ let failMap = {};          // 连续播放失败计数（songId→次数），�
 const localBlobCache = {};
 function loadArr(k) { try { const v = JSON.parse(store.get(k) || 'null'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
 function saveArr(k, a) { store.set(k, JSON.stringify(a)); }
-function partnerName() { return window.activeStore().get('lbl-partner') || 'TA'; }
+function partnerName() { var v = null; try { v = window.activeStore().get('lbl-partner'); } catch (e) {} if (v && typeof v.then === 'function') return 'TA'; return v || 'TA'; }
 function findTrack(id) { return library.find(m => m.id === id) || null; }
 function fmtDur(sec) {
 if (isNaN(sec) || sec < 0) return '00:00';
@@ -1568,8 +1568,8 @@ bar.innerHTML =
 '<span class="music-batch-count" id="music-batch-count">已选 0 首</span>' +
 '<button class="music-batch-btn" id="mb-all">全选</button>' +
 '<button class="music-batch-btn" id="mb-to-pl">加入歌单</button>' +
-'<button class="music-batch-btn music-batch-del" id="mb-del">删除</button>' +
-'<button class="music-batch-btn" id="mb-exit">退出</button>';
+'<button class="music-batch-btn music-batch-del" id="mb-del">删除</button>' ;
+
 document.body.appendChild(bar);
 bar.querySelector('#mb-all').addEventListener('click', () => {
 const ids = libSongsFor(libFilter).map(m => m.id);
@@ -1616,7 +1616,7 @@ updateBatchCount();
 toast('已加入歌单');
 });
 });
-bar.querySelector('#mb-exit').addEventListener('click', exitBatch);
+
 }
 document.getElementById('music-batch-bar').hidden = false;
 const pb = document.getElementById('sm-player-bar');
@@ -3858,6 +3858,7 @@ function bindTabs() {
 document.querySelectorAll('#music-modal .fav-tab').forEach(tab => {
 tab.addEventListener('click', () => {
 curTab = tab.dataset.mtab;
+if (musicBatch) exitBatch();
 document.querySelectorAll('#music-modal .fav-tab').forEach(x => x.classList.toggle('sel', x === tab));
 document.querySelectorAll('#music-modal .cal-card').forEach(c => { c.hidden = c.dataset.mpanel !== curTab; });
 if (curTab === 'pl') renderPlaylists();
