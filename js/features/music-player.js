@@ -935,8 +935,11 @@ if (file.size > 50 * 1024 * 1024) { toast('「' + file.name + '」超过 50MB，
 readFile(file, function (buf) {
 console.log('[DBG] readFile 回调, buf=', buf ? (buf.byteLength || buf.length) : 'null');
 const id = 'sm_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-const name = file.name.replace(/\.[^.]+$/, '');
-const item = { id: id, name: name, artist: '', url: '', source: 'local', duration: 0, playlistId: localPlId || 'default', addedAt: Date.now() };
+const fullName = file.name.replace(/\.[^.]+$/, '');
+let _name = fullName, _artist = '';
+const _dash = fullName.indexOf(' - ');
+if (_dash > 0) { _artist = fullName.slice(0, _dash).trim(); _name = fullName.slice(_dash + 3).trim(); }
+const item = { id: id, name: _name, artist: _artist, url: '', source: 'local', duration: 0, playlistId: localPlId || 'default', addedAt: Date.now() };
 library.push(item);
 const payload = buf instanceof ArrayBuffer ? new Blob([buf], { type: localFileMime(file, buf) }) : buf;
 localBlobCache[id] = payload; // v3.29.x 内存缓存：playTrack 同步读取保留用户手势
@@ -2862,6 +2865,7 @@ renderFavList();
 return i < 0;
 }
 function syncHeartIcons() {
+console.log('[DBG] syncHeartIcons liked=', liked, 'm=', !!m);
 const m = findTrack(currentId);
 const liked = m ? isFav(m.id) : false;
 const hb = document.getElementById('mw-heart');
