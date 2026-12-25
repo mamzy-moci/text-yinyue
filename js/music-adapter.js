@@ -21,23 +21,19 @@
     return PREFIX + _sid() + '_' + prefix;
   }
 
-  window.storeFor = function (prefix) {
+    window.storeFor = function (prefix) {
+    var base = 'CHAT_APP_V3_' + _sid() + '_' + prefix + '_';
     return {
-      get: function (k) {
-        return localforage.getItem(_lfKey(prefix) + '_' + k);
-      },
-      set: function (k, v) {
-        return localforage.setItem(_lfKey(prefix) + '_' + k, v);
-      },
-      remove: function (k) {
-        return localforage.removeItem(_lfKey(prefix) + '_' + k);
-      },
+      get: function (k) { try { return localStorage.getItem(base + k); } catch (e) { return null; } },
+      set: function (k, v) { try { localStorage.setItem(base + k, String(v)); return true; } catch (e) { return false; } },
+      remove: function (k) { try { localStorage.removeItem(base + k); } catch (e) {} },
       keys: function () {
-        return localforage.keys().then(function (all) {
-          var pre = _lfKey(prefix) + '_';
-          return all.filter(function (k) { return k.indexOf(pre) === 0; })
-                    .map(function (k) { return k.slice(pre.length); });
-        });
+        var out = [], i, k;
+        for (i = 0; i < localStorage.length; i++) {
+          k = localStorage.key(i);
+          if (k && k.indexOf(base) === 0) out.push(k.slice(base.length));
+        }
+        return out;
       }
     };
   };
