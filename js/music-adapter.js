@@ -66,9 +66,33 @@
   };
 
   // ========== 弹窗：openModal / openTCPanel ==========
-  window.openModal = function (modalElement, focusElement) {
-    if (typeof window.showModal === 'function') return window.showModal(modalElement, focusElement || null);
-    if (modalElement && modalElement.style) modalElement.style.display = 'flex';
+  window.openModal = function (a, b, c, d) {
+    if (a && a.nodeType === 1) {
+      if (typeof window.showModal === 'function') return window.showModal(a, b || null);
+      if (a.style) a.style.display = 'flex';
+      return;
+    }
+    var title = String(a || '');
+    var cb = typeof c === 'function' ? c : null;
+    var opts = d || {};
+    var html = '';
+    if (!opts.noInput) {
+      html += '<input class="tc-input" id="__mochi_om_input" placeholder="' + (opts.placeholder || '') + '" style="width:100%;box-sizing:border-box;margin-bottom:10px;">';
+    } else {
+      html += '<div class="sm-set-hint">' + title + '</div>';
+    }
+    html += '<div class="mail-actions"><button class="cc-tool" id="__mochi_om_cancel">取消</button><button class="cc-tool" id="__mochi_om_ok">确定</button></div>';
+    var panel = window.openTCPanel(title, html);
+    var okBtn = document.getElementById('__mochi_om_ok');
+    var cancelBtn = document.getElementById('__mochi_om_cancel');
+    if (cancelBtn) cancelBtn.onclick = function () { document.getElementById('tc-mask').hidden = true; };
+    if (okBtn) okBtn.onclick = function () {
+      var inp = document.getElementById('__mochi_om_input');
+      var val = inp ? inp.value : '';
+      document.getElementById('tc-mask').hidden = true;
+      if (cb) { try { cb(val); } catch (e) {} }
+    };
+    return panel;
   };
 
   // openTCPanel(title, html) —— 自建动态 modal，复用 chat-main 的 modal 样式
@@ -79,23 +103,26 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
     if (!_mask._wired) {
       _mask._wired = true;
       try {
-        Object.defineProperty(_mask, 'hidden', {
-          configurable: true,
-          get: function () { return this._hidden === true; },
-          set: function (v) {
-console.log('[DBG] tc-mask setter v=', v, 'beforePanel=', window.__floatForceShowBeforePanel);
-            this._hidden = !!v;
-            if (v) {
-              document.querySelectorAll('.tc-panel-modal').forEach(function (w) {
-                try { if (typeof window.hideModal === 'function') window.hideModal(w); } catch (e) {}
-                setTimeout(function () { try { w.remove(); } catch (e) {} }, 320);
-              });
-              try { var fl = document.getElementById('sm-float'); if (window.__floatForceShowBeforePanel) { window.__floatForceShowBeforePanel = false; floatForceShow = true; } if (fl) fl.hidden = false; if (typeof window.__renderFloat === 'function') { setTimeout(function(){ try { window.__renderFloat(); } catch(e){} }, 50); } } catch (e) {}
-            }
+        var mo = new MutationObserver(function () {
+          if (_mask.hasAttribute('hidden')) {
+            document.querySelectorAll('.tc-panel-modal').forEach(function (w) {
+              try { if (typeof window.hideModal === 'function') window.hideModal(w); } catch (e) {}
+              setTimeout(function () { try { w.remove(); } catch (e) {} }, 320);
+            });
+            try {
+              if (window.__floatForceShowBeforePanel) {
+                window.__floatForceShowBeforePanel = false;
+                var fl = document.getElementById('sm-float');
+                if (fl) fl.hidden = false;
+                if (typeof window.__showMusicFloat === 'function') { window.__showMusicFloat(); window.__showMusicFloat(); }
+              }
+            } catch (e) {}
           }
         });
+        mo.observe(_mask, { attributes: true, attributeFilter: ['hidden'] });
       } catch (e) {}
     }
+
     var id = opts.id || ('tc-panel-' + Date.now());
     var old = document.getElementById(id);
     if (old) { try { if (typeof window.hideModal === 'function') window.hideModal(old); } catch (e) {} old.remove(); }
@@ -197,8 +224,9 @@ console.log('[DBG] tc-mask setter v=', v, 'beforePanel=', window.__floatForceSho
   window.musicHoldForCall = function () { return false; }; // 通话暂停音乐：先兜底 false
 
   // ========== 文件选择 ==========
-    window.mochiFilePick = function (opts) {
+  window.mochiFilePick = function (opts) {
     opts = opts || {};
+    if (opts.noClick) return Promise.resolve(null);
     return new Promise(function (resolve) {
       var input = document.createElement('input');
       input.type = 'file';
@@ -215,9 +243,14 @@ console.log('[DBG] tc-mask setter v=', v, 'beforePanel=', window.__floatForceSho
       input.click();
     });
   };
-  window.mochiFilePickDoor = window.mochiFilePick;
-  window.mochiFilePickGuard = window.mochiFilePick;
-  window.mochiFilePickLabel = function (text) { return text; };
+  window.mochiFilePickDoor = function (btn, opts) {
+    if (!btn || !opts) return;
+    btn.addEventListener('click', function () { window.mochiFilePick(opts); });
+  };
+  window.mochiFilePickGuard = function (input, cb) {
+    if (input && typeof cb === 'function') input.addEventListener('change', function () { cb(); });
+  };
+  window.mochiFilePickLabel = function (text) { return text; };  window.mochiFilePickLabel = function (text) { return text; };
 
   // ========== 图片压缩 ==========
   window.mochiImgIngest = function (file, maxSize) {
