@@ -89,7 +89,7 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
                 try { if (typeof window.hideModal === 'function') window.hideModal(w); } catch (e) {}
                 setTimeout(function () { try { w.remove(); } catch (e) {} }, 320);
               });
-              try { var fl = document.getElementById('sm-float'); if (fl && window.__floatForceShowBeforePanel) { window.__floatForceShowBeforePanel = false; fl.hidden = false; if (typeof window.__renderFloat === 'function') window.__renderFloat(); } } catch (e) {}
+              try { var fl = document.getElementById('sm-float'); if (fl && window.__floatForceShowBeforePanel) { window.__floatForceShowBeforePanel = false; fl.hidden = false; } } catch (e) {}
             }
           }
         });
