@@ -2834,11 +2834,13 @@ const el = document.getElementById('sm-float');
 if (!el) return;
 const m = findTrack(currentId);
 console.log('[DBG] floatEn=', settings.floatEn, 'floatClosed=', floatClosed, 'floatForceShow=', floatForceShow, 'hideByWidget=', floatHideByWidget, 'ownSurface=', floatOwnSurfaceShown());
-el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId && audio && m))) || floatHideByWidget || floatOwnSurfaceShown();
+var _mm = document.getElementById('music-modal');
+var _mmOpen = _mm && !_mm.hidden && _mm.style.display !== 'none';
+el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId && audio && m))) || floatHideByWidget || floatOwnSurfaceShown() || _mmOpen;
 if (!el.hidden) clampFloatPos(); // #994：可见这一次确保位置在当前视口内
 applyFloatMin();
 if (!m) return;
-document.getElementById('sm-f-name').textContent = m.name || '未知歌曲';
+(function(){ var sn = document.getElementById('sm-f-name'); if (!sn) return; var sin = document.getElementById('sm-f-name-inner'); if (sin) { sin.textContent = m.name || '未知歌曲'; sin.classList.remove('scroll'); void sin.offsetWidth; if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } else sn.textContent = m.name || '未知歌曲'; })();
 const miniName = document.getElementById('sm-f-mini-name');
 if (miniName) {
   const inner = document.getElementById('sm-f-mini-name-inner');
