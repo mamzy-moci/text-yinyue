@@ -468,3 +468,6 @@ background: var(--dark-hover);
 .music-batch-btn { padding:7px 14px; border-radius:10px; border:1px solid rgba(0,0,0,.12); background:transparent; font-size:12px; color:#333; cursor:pointer; }
 .music-batch-btn.music-batch-del { background:#111; color:#fff; border-color:#111; }
 .music-batch-bar[hidden] { display:none !important; }
+.sm-f-name { overflow:hidden; white-space:nowrap; }
+.sm-f-name-inner { display:inline-block; white-space:nowrap; }
+.sm-f-name-inner.scroll { animation: smMarquee 9s linear infinite; padding-left:100%; }
