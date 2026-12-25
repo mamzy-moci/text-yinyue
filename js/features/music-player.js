@@ -1432,6 +1432,8 @@ document.getElementById('tc-mask').hidden = true;
 }, { noInput: true });
 });
 }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindPlCreate); else bindPlCreate();
+function bindPlCreate() {
 const plCreate = document.getElementById('music-pl-create');
 if (plCreate) {
 plCreate.addEventListener('click', () => {
@@ -1450,6 +1452,7 @@ renderPage();
 toast('歌单已创建');
 });
 });
+}
 }
 let musicBatch = false;
 const batchSel = new Set();
@@ -2604,6 +2607,8 @@ const top = (ar.top - tr.top) - tcb.clientHeight / 2 + ar.height / 2;
 tcb.scrollTop = Math.max(0, Math.min(top, tcb.scrollHeight - tcb.clientHeight));
 }
 function openQueuePanel() {
+window.__floatHiddenByQueue = true;
+var _fl = document.getElementById('sm-float'); if (_fl) _fl.hidden = true;
 if (!window.openTCPanel) return;
 const rowFor = (m, extra, withRm) => '<div class="sm-song' + (extra || '') + '" data-qid="' + m.id + '">' + songIcoHtml(m) +
 '<div class="sm-song-info"><div class="sm-song-name">' + esc(m.name || '未知歌曲') + '</div>' +
@@ -2823,7 +2828,11 @@ applyFloatMin();
 if (!m) return;
 document.getElementById('sm-f-name').textContent = m.name || '未知歌曲';
 const miniName = document.getElementById('sm-f-mini-name');
-if (miniName) miniName.textContent = m.name || '未知歌曲';
+if (miniName) {
+  const inner = document.getElementById('sm-f-mini-name-inner');
+  if (inner) { inner.textContent = m.name || '未知歌曲'; inner.classList.remove('scroll'); void inner.offsetWidth; if (inner.scrollWidth > miniName.clientWidth) inner.classList.add('scroll'); }
+  else miniName.textContent = m.name || '未知歌曲';
+}
 const fArtist = document.getElementById('sm-f-artist');
 if (fArtist) fArtist.textContent = m.artist || '';
 const fDur = document.getElementById('sm-f-dur');
@@ -3893,6 +3902,7 @@ const fMiniPlay = document.getElementById('sm-f-mini-play');
 if (fMiniPlay) fMiniPlay.addEventListener('click', () => toggle());
 }
 function openMusicPage() {
+try { var _f = document.getElementById('sm-float'); if (_f) _f.hidden = true; } catch (e) {}
 var closeBtn = document.getElementById('music-modal-close');
 if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventListener('click', function(){ var mm=document.getElementById('music-modal'); if (mm && typeof window.hideModal === 'function') window.hideModal(mm); }); }
   var mm = document.getElementById('music-modal');
