@@ -167,6 +167,20 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
       wrap.style.display = 'flex';
     }
     if (typeof opts.onReady === 'function') { try { opts.onReady(wrap); } catch (e) {} }
+    try {
+      var _origRemove = wrap.remove.bind(wrap);
+      wrap.remove = function () {
+        try {
+          if (window.__floatForceShowBeforePanel) {
+            window.__floatForceShowBeforePanel = false;
+            var fl = document.getElementById('sm-float');
+            if (fl) fl.hidden = false;
+            if (typeof window.__renderFloat === 'function') setTimeout(function () { try { window.__renderFloat(); } catch (e) {} }, 60);
+          }
+        } catch (e) {}
+        return _origRemove();
+      };
+    } catch (e) {}
     return wrap;
   };
 
