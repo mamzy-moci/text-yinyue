@@ -187,17 +187,17 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
   // ========== 消息：chatAddSystem / chatAddIn ==========
   window.chatAddSystem = function (text, extra) {
     try {
-      if (typeof window.addMessage === 'function') {
-        window.addMessage(Object.assign({ sender: 'system', text: String(text || ''), type: 'system' }, extra || {}));
-      } else if (typeof addMessage === 'function') {
-        addMessage(Object.assign({ sender: 'system', text: String(text || ''), type: 'system' }, extra || {}));
-      }
+      var msg = Object.assign({ sender: 'system', text: String(text || ''), type: 'system', timestamp: new Date().toISOString() }, extra || {});
+      if (!msg.timestamp) msg.timestamp = new Date().toISOString();
+      if (typeof window.addMessage === 'function') window.addMessage(msg);
+      else if (typeof addMessage === 'function') addMessage(msg);
     } catch (e) { console.warn('[music-adapter] chatAddSystem fail', e); }
   };
 
   window.chatAddIn = function (text, extra) {
     try {
-      var msg = Object.assign({ sender: 'ta', text: String(text || ''), type: 'text' }, extra || {});
+      var msg = Object.assign({ sender: 'ta', text: String(text || ''), type: 'text', timestamp: new Date().toISOString() }, extra || {});
+      if (!msg.timestamp) msg.timestamp = new Date().toISOString();
       if (typeof window.addMessage === 'function') window.addMessage(msg);
       else if (typeof addMessage === 'function') addMessage(msg);
     } catch (e) { console.warn('[music-adapter] chatAddIn fail', e); }
