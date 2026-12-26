@@ -473,3 +473,6 @@ background: var(--dark-hover);
 .sm-f-name { overflow:hidden; white-space:nowrap; }
 .sm-f-name-inner { display:inline-block; white-space:nowrap; }
 .sm-f-name-inner.scroll { animation: smMarquee 9s linear infinite; padding-left:100%; }
+.sm-f-mini-lib { margin-right:6px; }
+.sm-f-mini-play, .sm-f-mini-expand, .sm-f-mini-lib { align-self:center; }
+.sm-f-collapse { margin-left:8px; }
