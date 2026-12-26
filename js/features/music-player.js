@@ -1632,6 +1632,7 @@ const pb = document.getElementById('sm-player-bar');
 if (pb) pb.hidden = !(currentId && audio);
 renderLibrary();
 }
+window.__exitBatch = exitBatch;
 function updateBatchCount() {
 const el = document.getElementById('music-batch-count');
 if (el) el.textContent = '已选 ' + batchSel.size + ' 首';
