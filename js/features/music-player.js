@@ -1291,69 +1291,32 @@ toast('已导入 ' + added + ' 首音乐');
 });
 }
 function renderPlaylists() {
-const el = document.getElementById('music-pl-list');
-if (!el) return;
-const pls = playlists.slice();
-const libCount = library.filter(m => !m.playlistId || m.playlistId === 'default').length;
-const libItem = '<div class="sm-pl sm-pl-lib" data-pid="default">' +
-'<span class="sm-pl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>' +
-'<div class="sm-pl-info"><div class="sm-pl-name">我的音乐库</div><div class="sm-pl-sub">' + libCount + ' 首</div></div>' +
-'</div>';
-el.innerHTML = libItem + pls.map(p => {
-const count = library.filter(m => m.playlistId === p.id).length;
-const icoCls = p.cover ? 'sm-pl-ico has-cov' : 'sm-pl-ico';
-const icoStyle = p.cover ? ' style="background-image:url(\'' + esc(p.cover) + '\')"' : '';
-const icoInner = p.cover ? '' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-return '<div class="sm-pl" data-pid="' + p.id + '">' +
-'<span class="' + icoCls + '"' + icoStyle + '>' + icoInner + '</span>' +
-'<div class="sm-pl-info"><div class="sm-pl-name">' + esc(p.name) + '</div><div class="sm-pl-sub">' + count + ' 首</div></div>' +
-'<button class="sm-pl-edit" data-pid="' + p.id + '" title="编辑歌单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
-'<button class="sm-pl-del" data-pid="' + p.id + '" title="删除歌单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg></button>' +
-'</div>';
-}).join('');
-el.querySelectorAll('.sm-pl').forEach(row => {
-row.addEventListener('click', (e) => {
-if (e.target.closest('.sm-pl-del') || e.target.closest('.sm-pl-edit')) return;
-const pid = row.dataset.pid;
-let pl, songs;
-if (pid === 'default') {
-pl = { name: '我的音乐库' };
-songs = library.filter(m => !m.playlistId || m.playlistId === 'default');
-} else {
-pl = playlists.find(p => p.id === pid);
-songs = library.filter(m => m.playlistId === pid);
-}
-if (!pl || !window.openTCPanel) return;
-window.openTCPanel(esc(pl.name), songs.length
-? songs.map(m => '<div class="sm-song" data-id="' + m.id + '">' +
-songIcoHtml(m) +
-'<div class="sm-song-info"><div class="sm-song-name">' + esc(m.name || '未知歌曲') + '</div>' +
-'<div class="sm-song-sub">' + esc(m.artist || '未知歌手') + '</div></div>' +
-'<span class="sm-song-dur">' + fmtDur(m.duration) + '</span></div>').join('')
-: '<div class="ta-empty">这个歌单还没有歌曲</div>');
-document.querySelectorAll('#tc-body .sm-song').forEach(s => {
-s.addEventListener('click', () => playTrack(s.dataset.id));
-});
-});
-});
-el.querySelectorAll('.sm-pl-del').forEach(b => {
-b.addEventListener('click', () => {
-const pid = b.dataset.pid;
-const pl = playlists.find(p => p.id === pid);
-if (!pl) return;
-if (pl.id === 'spl_default') { toast('默认歌单不能删除'); return; }
-if (window.openModal) {
-window.openModal('删除歌单「' + pl.name + '」？歌单里的歌曲不会删除', '', () => {
-library.forEach(m => { if (m.playlistId === pid) m.playlistId = 'default'; });
-playlists = playlists.filter(p => p.id !== pid);
-saveLibrary(); savePlaylists(); renderPage();
-}, { noInput: true });
-}
-});
-});
-el.querySelectorAll('.sm-pl-edit').forEach(b => {
-b.addEventListener('click', (e) => { e.stopPropagation(); openPlaylistEditor(b.dataset.pid); });
-});
+  var f1 = document.getElementById('pl-fav-list');
+  var f2 = document.getElementById('pl-tafav-list');
+  if (!f1 && !f2) return;
+  function rowHtml(m, active, isTa) {
+    return '<div class="sm-song' + (active ? ' active' : '') + '" data-pl-fav="' + m.id + '">' + songIcoHtml(m) +
+      '<div class="sm-song-info"><div class="sm-song-name">' + esc(m.name || '未知歌曲') + '</div>' +
+      '<div class="sm-song-sub">' + esc(m.artist || '未知歌手') + '</div></div></div>';
+  }
+  if (f1) {
+    var ids = favIds();
+    var songs = ids.map(function(id) { return findTrack(id); }).filter(Boolean);
+    f1.innerHTML = songs.length ? songs.map(function(m) { return rowHtml(m, m.id === currentId, false); }).join('')
+      : '<div class="sm-req-hint" style="padding:4px 0">还没有收藏的歌曲</div>';
+    f1.querySelectorAll('[data-pl-fav]').forEach(function(row) {
+      row.addEventListener('click', function() { playTrack(row.dataset.plFav); });
+    });
+  }
+  if (f2) {
+    var tids = taFavIds();
+    var tsongs = tids.map(function(id) { var m = findTrack(id); return m ? m : null; }).filter(Boolean);
+    f2.innerHTML = tsongs.length ? tsongs.map(function(m) { return rowHtml(m, m.id === currentId, true); }).join('')
+      : '<div class="sm-req-hint" style="padding:4px 0">TA 还没有收藏的歌曲</div>';
+    f2.querySelectorAll('[data-pl-fav]').forEach(function(row) {
+      row.addEventListener('click', function() { playTrack(row.dataset.plFav); });
+    });
+  }
 }
 function openPlaylistEditor(pid) {
 const pl = playlists.find(p => p.id === pid);
