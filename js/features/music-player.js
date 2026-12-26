@@ -3920,7 +3920,7 @@ if (fMiniPlay) fMiniPlay.addEventListener('click', () => toggle());
 function openMusicPage() {
 try { var _f = document.getElementById('sm-float'); if (_f) _f.hidden = true; floatForceShow = false; } catch (e) {}
 var closeBtn = document.getElementById('music-modal-close');
-if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventListener('click', function(){ var mm=document.getElementById('music-modal'); if (mm && typeof window.hideModal === 'function') window.hideModal(mm); setTimeout(function(){ try { window.__floatForceShowBeforePanel = true; var fl = document.getElementById('sm-float'); if (fl) fl.hidden = false; if (typeof window.__renderFloat === 'function') window.__renderFloat(); } catch(e){} }, 350); }); }
+if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventListener('click', function(){ var mm=document.getElementById('music-modal'); if (mm && typeof window.hideModal === 'function') window.hideModal(mm); setTimeout(function(){ try { floatForceShow = true; var fl = document.getElementById('sm-float'); if (fl) fl.hidden = false; if (typeof window.__renderFloat === 'function') window.__renderFloat(); } catch(e){} }, 350); }); }
   var mm = document.getElementById('music-modal');
   if (mm) { if (typeof window.showModal === 'function') window.showModal(mm); else mm.style.display = 'flex'; }
   try { if (typeof renderPage === 'function') renderPage(); } catch (e) {}
