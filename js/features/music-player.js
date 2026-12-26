@@ -2836,7 +2836,7 @@ if (!el) return;
 const m = findTrack(currentId);
 console.log('[DBG] floatEn=', settings.floatEn, 'floatClosed=', floatClosed, 'floatForceShow=', floatForceShow, 'hideByWidget=', floatHideByWidget, 'ownSurface=', floatOwnSurfaceShown());
 var _mm = document.getElementById('music-modal');
-var _mmOpen = _mm && !_mm.hidden && _mm.style.display !== 'none' && _mm.offsetParent !== null;
+var _mmOpen = _mm && !_mm.hidden && getComputedStyle(_mm).display !== 'none';
 el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId && audio && m))) || floatHideByWidget || floatOwnSurfaceShown() || _mmOpen;
 if (!el.hidden) clampFloatPos(); // #994：可见这一次确保位置在当前视口内
 applyFloatMin();
