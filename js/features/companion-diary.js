@@ -31,6 +31,7 @@
         work:     { name: '工作', shortName: '工作', icon: 'fa-briefcase',  sticker: '☕' },
         exercise: { name: '运动', shortName: '运动', icon: 'fa-running',    sticker: '☀️' },
         sleep:    { name: '睡觉', shortName: '睡觉', icon: 'fa-moon',       sticker: '🌙' }
+    music:    { name: '听歌', shortName: '听歌', icon: 'fa-music',    sticker: '🎵' },
     };
 
     // ─── 存储 ───────────────────────────────────────
@@ -282,14 +283,14 @@
         return '我';
     }
     function formatDuration(seconds) {
-        seconds = Math.max(0, Math.floor(seconds || 0));
-        const h = Math.floor(seconds / 3600);
-        const m = Math.floor((seconds % 3600) / 60);
-        if (h > 0 && m > 0) return h + 'h ' + (m < 10 ? '0' + m : m) + 'min';
-        if (h > 0) return h + 'h';
-        if (m > 0) return m + 'min';
-        return '< 1min';
-    }
+    seconds = Math.max(0, Math.floor(seconds || 0));
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    if (h > 0) return h + 'h ' + (m < 10 ? '0' + m : m) + 'min ' + (s < 10 ? '0' + s : s) + 's';
+    if (m > 0) return m + 'min ' + (s < 10 ? '0' + s : s) + 's';
+    return s + 's';
+}
     function formatDurationTotal(totalSeconds) {
         totalSeconds = Math.max(0, Math.floor(totalSeconds || 0));
         const totalMinutes = Math.floor(totalSeconds / 60);

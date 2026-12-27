@@ -32,6 +32,51 @@ let floatClosed = false;   // 悬浮小框手动收起
 let floatMin = false;      // 悬浮小框是否处于最小（最初版最小单行小框）状态
 let floatHideByWidget = false; // 桌面小组件触发播放时抑制悬浮小框自动唤出（小组件本身就是控制器，避免重复弹出）
 let taActive = false;      // TA 请求过一起听歌后置 true，歌曲结束 TA 可能接动作
+let musicSessionStart = 0;
+let musicSessionInitiator = '';
+function startMusicSession(initiator) {
+  if (musicSessionStart) return;
+  musicSessionStart = Date.now();
+  musicSessionInitiator = initiator || 'user';
+var _eb = document.getElementById('music-session-end');
+if (_eb && !_eb._wired) {
+  _eb._wired = true;
+  _eb.addEventListener('click', function () {
+    var ec = document.getElementById('companion-exit-confirm');
+    if (ec) ec.classList.add('active');
+    var yn = document.getElementById('exit-confirm-yes');
+    if (yn && !yn._musicWired) {
+      yn._musicWired = true;
+      yn.addEventListener('click', function () {
+        ec.classList.remove('active');
+        if (typeof window.__endMusicSession === 'function') window.__endMusicSession();
+      });
+    }
+    var nn = document.getElementById('exit-confirm-no');
+    if (nn && !nn._musicWired) {
+      nn._musicWired = true;
+      nn.addEventListener('click', function () {
+        ec.classList.remove('active');
+      });
+    }
+  });
+}
+var _eb = document.getElementById('music-session-end'); if (_eb) _eb.style.display = 'inline-block';
+}
+function endMusicSession() {
+  if (!musicSessionStart) return;
+  var dur = Math.floor((Date.now() - musicSessionStart) / 1000);
+  var init = musicSessionInitiator || 'user';
+  musicSessionStart = 0; musicSessionInitiator = '';
+var _eb2 = document.getElementById('music-session-end'); if (_eb2) _eb2.style.display = 'none';
+  if (dur >= 1 && typeof window.addCompanionDiaryEntry === 'function') {
+    try {
+      window.addCompanionDiaryEntry({ id: 'music_' + Date.now(), ts: Date.now(), mode: 'music', duration: dur, initiator: init });
+    } catch (e) {}
+  }
+}
+window.__endMusicSession = endMusicSession;
+window.__musicSessionActive = function () { return !!musicSessionStart; };
 let cooldownAt = 0;        // TA 音乐请求冷却时间戳
 let reqData = null;        // 待确认的 TA 请求 {trackId}
 let curTab = 'lib';
@@ -3331,7 +3376,7 @@ try { toast('《' + trackName + '》已不在音乐库里，无法播放'); } ca
 return;
 }
 callHoldPlaying = false; callHoldPending = false; // #904a
-playTrack(trackId);
+playTrack(trackId);startMusicSession('partner');
 addRecord(trackId, '接受了 TA 的听歌邀请');
 taMusicSys(switchNow
 ? '你接受了邀请，已切换到《' + trackName + '》'
@@ -3372,7 +3417,7 @@ if (line) taMusicSay(line);
 if (!findTrack(trackId)) { toast('《' + trackName + '》已不在音乐库里，无法播放'); return; }
 taActive = true;
 callHoldPlaying = false; callHoldPending = false;
-playTrack(trackId);
+playTrack(trackId);startMusicSession('user');
 taMusicSys('你邀请 ' + name + ' 一起听《' + trackName + '》' + artist + '，TA 同意了一起听', true);
 armInvitePlayCheck();
 renderFloat();
