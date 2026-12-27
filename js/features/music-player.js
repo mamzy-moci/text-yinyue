@@ -44,6 +44,7 @@ if (_eb && !_eb._wired) {
   _eb.addEventListener('click', function () {
     var ec = document.getElementById('companion-exit-confirm');
 if (ec && ec.parentNode !== document.body) document.body.appendChild(ec);
+var _mm = document.getElementById('music-modal'); if (_mm && typeof window.hideModal === 'function') window.hideModal(_mm);
     if (ec) ec.classList.add('active');
     var yn = document.getElementById('exit-confirm-yes');
     if (yn && !yn._musicWired) {
