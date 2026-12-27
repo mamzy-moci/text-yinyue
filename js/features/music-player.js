@@ -43,6 +43,7 @@ if (_eb && !_eb._wired) {
   _eb._wired = true;
   _eb.addEventListener('click', function () {
     var ec = document.getElementById('companion-exit-confirm');
+if (ec && ec.parentNode !== document.body) document.body.appendChild(ec);
     if (ec) ec.classList.add('active');
     var yn = document.getElementById('exit-confirm-yes');
     if (yn && !yn._musicWired) {
