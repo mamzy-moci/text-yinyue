@@ -280,7 +280,7 @@
                     `).join('')}
                     <div class="companion-mode-card-dyn" data-mode="__music" style="background:var(--primary-bg, #fafafa);border-radius:14px;padding:22px 12px;cursor:pointer;border:1px solid var(--border-color, rgba(0,0,0,0.06));display:flex;flex-direction:column;align-items:center;gap:10px;transition:all 0.25s ease;user-select:none;">
                         <div style="width:56px;height:56px;border-radius:50%;background:rgba(var(--accent-color-rgb,197,164,126),0.12);display:flex;align-items:center;justify-content:center;">
-                            <i class="fas fa-music" style="font-size:24px;color:var(--accent-color, #c5a47e);"></i>
+                            <i class="fas fa-music" style="font-size:24px;color:var(--accent-color, #c5a47e);position:relative;left:-2px;"></i>
                         </div>
                         <span style="font-size:14px;font-weight:600;color:var(--text-primary, #1a1a1a);">一起听歌</span>
                     </div>
