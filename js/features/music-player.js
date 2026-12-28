@@ -59,6 +59,7 @@ var _mm = document.getElementById('music-modal'); if (_mm && typeof window.hideM
       nn._musicWired = true;
       nn.addEventListener('click', function () {
         ec.classList.remove('active');
+try { var _fl2 = document.getElementById('sm-float'); if (_fl2) _fl2.hidden = false; } catch (e) {}
       });
     }
   });
@@ -3935,8 +3936,10 @@ if (fMiniPlay) fMiniPlay.addEventListener('click', () => toggle());
 }
 function openMusicPage() {
 try { var _f = document.getElementById('sm-float'); if (_f) _f.hidden = true; floatForceShow = false; } catch (e) {}
+var minBtn = document.getElementById('music-modal-min');
+if (minBtn && !minBtn._wired) { minBtn._wired = true; minBtn.addEventListener('click', function(){ var mm=document.getElementById('music-modal'); if (mm && typeof window.hideModal === 'function') window.hideModal(mm); }); }
 var closeBtn = document.getElementById('music-modal-close');
-if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventListener('click', function(){if (musicBatch) exitBatch(); var mm=document.getElementById('music-modal'); if (mm && typeof window.hideModal === 'function') window.hideModal(mm); setTimeout(function(){ try { floatForceShow = true; var fl = document.getElementById('sm-float'); if (fl) fl.hidden = false; if (typeof window.__renderFloat === 'function') window.__renderFloat(); } catch(e){} }, 350); }); }
+if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventListener('click', function(){ var mm=document.getElementById('music-modal'); if (mm && typeof window.hideModal === 'function') window.hideModal(mm); setTimeout(function(){ if (typeof window.__musicSessionActive === 'function' && window.__musicSessionActive()) { var ec=document.getElementById('companion-exit-confirm'); if (ec && ec.parentNode!==document.body) document.body.appendChild(ec); if (ec) ec.classList.add('active'); var yn=document.getElementById('exit-confirm-yes'); if (yn && !yn._musicWired2){ yn._musicWired2=true; yn.addEventListener('click', function(){ ec.classList.remove('active'); if (typeof window.__endMusicSession==='function') window.__endMusicSession(); }); } var nn=document.getElementById('exit-confirm-no'); if (nn && !nn._musicWired2){ nn._musicWired2=true; nn.addEventListener('click', function(){ ec.classList.remove('active'); var f2=document.getElementById('sm-float'); if (f2) f2.hidden=false; if (typeof window.__renderFloat==='function') window.__renderFloat(); }); } } else { if (window.openModal) window.openModal('退出音乐？', '', function(){ var f3=document.getElementById('sm-float'); if (f3) f3.hidden=true; try { if (typeof window.__floatForceShowBeforePanel!=='undefined') window.__floatForceShowBeforePanel=false; } catch(e){} }, { noInput: true }); } }, 350); }); }
   var mm = document.getElementById('music-modal');
   if (mm) { if (typeof window.showModal === 'function') window.showModal(mm); else mm.style.display = 'flex'; }
   try { if (typeof renderPage === 'function') renderPage(); } catch (e) {}
