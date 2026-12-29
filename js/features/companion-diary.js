@@ -30,8 +30,8 @@
         study:    { name: '学习', shortName: '学习', icon: 'fa-book-open',  sticker: '🌿' },
         work:     { name: '工作', shortName: '工作', icon: 'fa-briefcase',  sticker: '☕' },
         exercise: { name: '运动', shortName: '运动', icon: 'fa-running',    sticker: '☀️' },
-        sleep:    { name: '睡觉', shortName: '睡觉', icon: 'fa-moon',       sticker: '🌙' }
-    music:    { name: '听歌', shortName: '听歌', icon: 'fa-music',    sticker: '🎵' },
+        sleep:    { name: '睡觉', shortName: '睡觉', icon: 'fa-moon',       sticker: '🌙' },
+        music:    { name: '听歌', shortName: '听歌', icon: 'fa-music',    sticker: '🎵' }
     };
 
     // ─── 存储 ───────────────────────────────────────
