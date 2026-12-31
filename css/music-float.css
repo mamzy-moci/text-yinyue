@@ -324,6 +324,7 @@ flex:1 1 auto; min-width:0;
 font-size:12px; font-weight:600; color:#333; line-height:1.3;
 white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 margin-right:56px;
+max-width:120px;
 }
 
 .sm-f-mini-expand {
@@ -485,3 +486,9 @@ background: var(--dark-hover);
 .sm-float.min .sm-f-mini-expand svg { width:14px; height:14px; display:block; }
 .sm-float.min .sm-f-mini-lib, .sm-float.min .sm-f-mini-expand { line-height:1; vertical-align:middle; }
 .sm-float.min .sm-f-mini-lib svg, .sm-float.min .sm-f-mini-expand svg { display:block; }
+.sm-float.min .sm-f-mini { align-items:center; }
+.sm-float.min .sm-f-mini-play,
+.sm-float.min .sm-f-mini-name,
+.sm-float.min .sm-f-mini-lib,
+.sm-float.min .sm-f-mini-expand { display:flex; align-items:center; line-height:1; }
+.sm-float.min .sm-f-mini-name { height:22px; }
