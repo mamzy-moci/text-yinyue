@@ -79,6 +79,7 @@ var _eb2 = document.getElementById('music-session-end'); if (_eb2) _eb2.style.di
   }
 }
 window.__endMusicSession = endMusicSession;
+window.__stopMusicForExit = function () { try { if (audio) { audio.pause(); audio.src=''; } } catch (e) {} try { currentId = null; wantPlay = false; } catch (e) {} try { if (typeof updatePlayerBar === 'function') updatePlayerBar(); } catch (e) {} };
 window.__musicSessionActive = function () { return !!musicSessionStart; };
 let cooldownAt = 0;        // TA 音乐请求冷却时间戳
 let reqData = null;        // 待确认的 TA 请求 {trackId}
@@ -2858,7 +2859,7 @@ el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId 
 if (!el.hidden) clampFloatPos(); // #994：可见这一次确保位置在当前视口内
 applyFloatMin();
 if (!m) return;
-(function(){ var sn = document.getElementById('sm-f-name'); if (!sn) return; var sin = document.getElementById('sm-f-name-inner'); if (!sin) { sn.textContent = m.name || '未知歌曲'; return; } sin.textContent = m.name || '未知歌曲'; sin.classList.remove('scroll'); var _try = function(){ try { if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } catch(e){} }; _try(); setTimeout(_try, 60); setTimeout(_try, 300);setTimeout(_try, 800);setTimeout(_try, 1500); })();
+(function(){ var sn = document.getElementById('sm-f-name'); if (!sn) return; var sin = document.getElementById('sm-f-name-inner'); if (!sin) { sn.textContent = m.name || '未知歌曲'; return; } sin.textContent = m.name || '未知歌曲'; sin.classList.remove('scroll'); var _try = function(){ try { if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } catch(e){} }; requestAnimationFrame(function(){ _try(); requestAnimationFrame(_try); }); setTimeout(_try, 60); setTimeout(_try, 300); })();
 const miniName = document.getElementById('sm-f-mini-name');
 if (miniName) {
   const inner = document.getElementById('sm-f-mini-name-inner');
@@ -3944,7 +3945,7 @@ _ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,
 _ov.innerHTML = '<div style="background:rgba(30,30,30,0.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:28px;text-align:center;color:#fff;max-width:280px;width:80%;"><p style="margin:0 0 20px;font-size:16px;">现在就要退出音乐了吗？</p><div style="display:flex;gap:12px;justify-content:center;"><button id="mx-exit-cancel" style="flex:1;padding:11px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-size:14px;cursor:pointer;">取消</button><button id="mx-exit-ok" style="flex:1;padding:11px 0;border-radius:10px;border:none;background:var(--accent-color,#c5a47e);color:#fff;font-size:14px;cursor:pointer;">确定</button></div></div>';
 document.body.appendChild(_ov);
 _ov.querySelector('#mx-exit-cancel').addEventListener('click', function(){ _ov.remove(); var f5=document.getElementById('sm-float'); if (f5) f5.hidden=false; });
-_ov.querySelector('#mx-exit-ok').addEventListener('click', function(){ _ov.remove(); var f3=document.getElementById('sm-float'); if (f3) f3.hidden=true;
+_ov.querySelector('#mx-exit-ok').addEventListener('click', function(){ _ov.remove(); var f3=document.getElementById('sm-float'); if (f3) f3.hidden=true;try { if (typeof window.__stopMusicForExit === 'function') window.__stopMusicForExit(); } catch (e) {}
 if (typeof window.__endMusicSession === 'function') window.__endMusicSession(); }); }  }); }
   var mm = document.getElementById('music-modal');
   if (mm) { if (typeof window.showModal === 'function') window.showModal(mm); else mm.style.display = 'flex'; }
