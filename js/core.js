@@ -2879,7 +2879,7 @@ function showModal(modalElement, focusElement = null) {
             if (modalElement._hideTimeout) clearTimeout(modalElement._hideTimeout);
             modalElement._hideTimeout = setTimeout(() => {
                 modalElement.style.display = 'none';
-            }, 300);
+            }, 0);
         }
 
         async function viewImage(src) {
