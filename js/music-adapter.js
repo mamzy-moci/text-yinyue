@@ -114,8 +114,9 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
               if (window.__floatForceShowBeforePanel) {
                 window.__floatForceShowBeforePanel = false;
                 var fl = document.getElementById('sm-float');
-                if (fl) fl.hidden = false;
-                if (typeof window.__showMusicFloat === 'function') { window.__showMusicFloat(); window.__showMusicFloat(); }
+                var _mmA = document.getElementById('music-modal');
+var _mmAOpen = _mmA && !_mmA.hidden && getComputedStyle(_mmA).display !== 'none';
+if (!_mmAOpen) { if (fl) fl.hidden = false; if (typeof window.__renderFloat === 'function') setTimeout(function () { try { window.__renderFloat(); } catch (e) {} }, 60); }
               }
             } catch (e) {}
           }
@@ -174,8 +175,9 @@ if (!_mask) { _mask = document.createElement('div'); _mask.id = 'tc-mask'; _mask
           if (window.__floatForceShowBeforePanel) {
             window.__floatForceShowBeforePanel = false;
             var fl = document.getElementById('sm-float');
-            if (fl) fl.hidden = false;
-            if (typeof window.__renderFloat === 'function') setTimeout(function () { try { window.__renderFloat(); } catch (e) {} }, 60);
+            var _mmB = document.getElementById('music-modal');
+var _mmBOpen = _mmB && !_mmB.hidden && getComputedStyle(_mmB).display !== 'none';
+if (!_mmBOpen) { if (fl) fl.hidden = false; if (typeof window.__renderFloat === 'function') setTimeout(function () { try { window.__renderFloat(); } catch (e) {} }, 60); }
           }
         } catch (e) {}
         return _origRemove();
