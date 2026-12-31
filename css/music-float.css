@@ -498,3 +498,4 @@ background: var(--dark-hover);
 .sm-float.min .sm-f-mini-expand { height:22px; display:flex; align-items:center; justify-content:center; line-height:22px; margin-top:0; margin-bottom:0; padding-top:0; padding-bottom:0; }
 .sm-float.min .sm-f-mini-name { justify-content:flex-start; }
 .sm-f-mini-name-inner { line-height:22px; }
+.sm-float.min .sm-f-mini > * { height:22px; display:flex; align-items:center; margin:0; padding:0; line-height:1; }
