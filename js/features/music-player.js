@@ -3943,8 +3943,9 @@ if (closeBtn && !closeBtn._wired) { closeBtn._wired = true; closeBtn.addEventLis
 _ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;';
 _ov.innerHTML = '<div style="background:rgba(30,30,30,0.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:28px;text-align:center;color:#fff;max-width:280px;width:80%;"><p style="margin:0 0 20px;font-size:16px;">现在就要退出音乐了吗？</p><div style="display:flex;gap:12px;justify-content:center;"><button id="mx-exit-cancel" style="flex:1;padding:11px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-size:14px;cursor:pointer;">取消</button><button id="mx-exit-ok" style="flex:1;padding:11px 0;border-radius:10px;border:none;background:var(--accent-color,#c5a47e);color:#fff;font-size:14px;cursor:pointer;">确定</button></div></div>';
 document.body.appendChild(_ov);
-_ov.querySelector('#mx-exit-cancel').addEventListener('click', function(){ _ov.remove(); });
-_ov.querySelector('#mx-exit-ok').addEventListener('click', function(){ _ov.remove(); var f3=document.getElementById('sm-float'); if (f3) f3.hidden=true; }); }  }); }
+_ov.querySelector('#mx-exit-cancel').addEventListener('click', function(){ _ov.remove();setTimeout(function(){ var f5=document.getElementById('sm-float'); if (f5) f5.hidden=false; }, 400); });
+_ov.querySelector('#mx-exit-ok').addEventListener('click', function(){ _ov.remove(); var f3=document.getElementById('sm-float'); if (f3) f3.hidden=true;
+if (typeof window.__endMusicSession === 'function') window.__endMusicSession();if (typeof window.showCompanionTransition === 'function') { var _ln = (typeof window.__pickUserExitLine === 'function') ? window.__pickUserExitLine() : '下次见……'; window.showCompanionTransition(_ln, null, null); } }); }  }); }
   var mm = document.getElementById('music-modal');
   if (mm) { if (typeof window.showModal === 'function') window.showModal(mm); else mm.style.display = 'flex'; }
   try { if (typeof renderPage === 'function') renderPage(); } catch (e) {}
