@@ -467,6 +467,7 @@
 window.showCompanionTransition = showCompanionTransition;
 window.__pickUserExitLine = function () { try { return pickRandom(TRANSITION_LINES.userExit); } catch (e) { return '下次见……'; } };
 window.__pickTransLine = function (key) { try { return pickRandom(TRANSITION_LINES[key]); } catch (e) { return ''; } };
+window.__pickRejectLine = function () { try { return pickRandom(REJECT_LINES); } catch (e) { return '现在有点事，下次吧'; } };
 
     // ─── 陪伴时长统计 ───────────────────────────────────────────────────────
     let _sessionStartTime = null;   // 进陪伴页时记录
@@ -897,7 +898,56 @@ window.__pickTransLine = function (key) { try { return pickRandom(TRANSITION_LIN
             });
         });
     }
-
+    window.showMusicIncomingInvite = async function (trackId, trackName) {
+        try {
+            if (document.querySelector('#companion-incoming-overlay')) return false;
+            if (document.getElementById('companion-page')?.classList.contains('active')) return false;
+            const partnerName = getPartnerName();
+            const avSrc = getPartnerAvatarSrc();
+            document.querySelectorAll('#companion-incoming-overlay').forEach(el => el.remove());
+            const overlay = document.createElement('div');
+            overlay.id = 'companion-incoming-overlay';
+            overlay.setAttribute('style', 'position:fixed;inset:0;z-index:99998;background:rgba(15,15,20,0.95);display:flex;align-items:center;justify-content:center;animation:companionFadeIn 0.35s ease;');
+            const avatarHtml = avSrc ? `<img src="${avSrc}" style="width:100%;height:100%;object-fit:cover;">` : `<i class="fas fa-user" style="font-size:34px;color:rgba(255,255,255,.85);"></i>`;
+            overlay.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff;">
+                <div style="position:relative;width:96px;height:96px;">
+                    <div style="width:96px;height:96px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.15);position:relative;z-index:1;">${avatarHtml}</div>
+                </div>
+                <div style="font-size:20px;font-weight:600;letter-spacing:1px;">${partnerName}</div>
+                <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:10px;max-width:280px;margin-top:4px;">
+                    <i class="fas fa-music" style="color:var(--accent-color, #c5a47e);font-size:18px;"></i>
+                    <span style="font-size:14px;">想和你一起听《${trackName || '这首歌'}》</span>
+                </div>
+                <div style="display:flex;gap:44px;margin-top:26px;">
+                    <button id="companion-incoming-reject" style="display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;cursor:pointer;color:#fff;">
+                        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#ff5252,#c62828);box-shadow:0 6px 20px rgba(255,82,82,.45);display:flex;align-items:center;justify-content:center;font-size:22px;"><i class="fas fa-xmark"></i></div>
+                        <span style="font-size:12px;color:rgba(255,255,255,.48);font-weight:500;">拒绝</span>
+                    </button>
+                    <button id="companion-incoming-accept" style="display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;cursor:pointer;color:#fff;">
+                        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#4caf50,#2e7d32);box-shadow:0 6px 20px rgba(76,175,80,.45);display:flex;align-items:center;justify-content:center;font-size:22px;"><i class="fas fa-heart"></i></div>
+                        <span style="font-size:12px;color:rgba(255,255,255,.48);font-weight:500;">接受</span>
+                    </button>
+                </div>
+            </div>`;
+            injectKeyframes();
+            document.documentElement.appendChild(overlay);
+            const autoTimer = setTimeout(() => { if (overlay.isConnected) overlay.remove(); }, 60000);
+            overlay.querySelector('#companion-incoming-reject').addEventListener('click', () => {
+                clearTimeout(autoTimer);
+                if (overlay.isConnected) overlay.remove();
+                showCompanionTransition(pickRandom(TRANSITION_LINES.partnerInviteReject));
+                try { if (window.chatAddSystem) window.chatAddSystem('你拒绝了 ' + partnerName + ' 的听歌邀请', { silent: true }); } catch (e) {}
+            });
+            overlay.querySelector('#companion-incoming-accept').addEventListener('click', () => {
+                clearTimeout(autoTimer);
+                if (overlay.isConnected) overlay.remove();
+                showCompanionTransition(pickRandom(TRANSITION_LINES.partnerInviteAccept), () => {
+                    try { if (typeof window.__playTrackFromInvite === 'function') window.__playTrackFromInvite(trackId); } catch (e) {}
+                });
+            });
+            return true;
+        } catch (e) { return false; }
+    };
     // ─── 随机定时邀请（梦角主动） ────────────────────────────────────────
 
     let _randomInviteTimer = null;
@@ -4346,6 +4396,7 @@ window.__pickTransLine = function (key) { try { return pickRandom(TRANSITION_LIN
             // 先收起退出确认弹窗
             $('companion-exit-confirm')?.classList.remove('active');
             // 显示过渡画面（覆盖后悄悄关闭陪伴页，留痕 xx陪伴已结束）
+if (typeof window.__stopMusicForExit === 'function') window.__stopMusicForExit();
             showCompanionTransition(
                 pickRandom(TRANSITION_LINES.userExit),
                 null,

@@ -87,6 +87,15 @@ window.__stopMusicForExit = function () {
   setTimeout(function(){ window.__musicExiting = false; }, 500);
 }
 window.__musicSessionActive = function () { return !!musicSessionStart; };
+window.__playTrackFromInvite = function (trackId) {
+  if (!findTrack(trackId)) return;
+  taActive = true;
+  callHoldPlaying = false; callHoldPending = false;
+  playTrack(trackId);
+  startMusicSession('partner');
+  addRecord(trackId, '接受了 TA 的听歌邀请');
+  taMusicSys('你接受了 ' + partnerName() + ' 的听歌邀请，一起听《' + (findTrack(trackId) ? findTrack(trackId).name : '') + '》', true);
+};
 let cooldownAt = 0;        // TA 音乐请求冷却时间戳
 let reqData = null;        // 待确认的 TA 请求 {trackId}
 let curTab = 'lib';
@@ -3439,7 +3448,7 @@ if (roll < 0.6) { accept(say('音乐邀请TA·同意', ['一起听呀。', '放�
 if (roll < 0.85) {
 taMusicSay(say('音乐邀请TA·拒绝', ['这首现在不想听嘛。', '待会儿再听好不好？']));
 taMusicSys(name + ' 这次没答应，说待会儿再听《' + trackName + '》');
-try { if (typeof window.showCompanionTransition === 'function') window.showCompanionTransition(window.__pickTransLine ? window.__pickTransLine('partnerInviteReject') : '下次再见……'); } catch (e) {}
+try { if (typeof window.showCompanionTransition === 'function') window.showCompanionTransition(window.__pickRejectLine ? window.__pickRejectLine() : '现在有点事，下次吧'); } catch (e) {}
 return;
 }
 taMusicSay(say('音乐邀请TA·换一首', ['这首听腻啦，换一首嘛～', '换一首行不行？']));
@@ -3485,7 +3494,7 @@ cooldownAt = now;
 const candidates = library.slice();
 if (!candidates.length) return;
 const track = candidates[Math.floor(Math.random() * candidates.length)];
-if (!openMusicInvitePanel(track.id, !!currentId)) { console.log('[music-req] panel open failed'); return; }
+if (typeof window.showMusicIncomingInvite === 'function') { window.showMusicIncomingInvite(track.id, track.name); } else if (!openMusicInvitePanel(track.id, !!currentId)) { console.log('[music-req] panel open failed'); return; }
 prewarmLocalAudio(track.id);
 }
 return; // 「一起去听」已触发，本次调用不再判断「预订下一首」
@@ -3994,4 +4003,5 @@ try { syncTaFavTab(); renderTaFavList(); } catch (e) {}
 });
 })();
 if (window.__mochiLoaded) window.__mochiLoaded.push("music-player.js");
-} catch (__e) { if (window.__mochiErrLoaded) window.__mochiErrLoaded.push("music-player.js"); try { console.error("[JS] music-player.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[music-player.js] " + String(__e && __e.message || __e)); } })();
+} catch (__e) { if (window.__mochiErrLoaded) window.__mochiErrLoaded.push("music-player.js"); try { console.error("[JS] music-player.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[music-player.js] " + String(__e && __e.message || __e)); }
+setInterval(function () { try { if (typeof window.maybeMusicRequest === 'function') window.maybeMusicRequest(); } catch (e) {} }, 60000); })();
