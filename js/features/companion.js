@@ -466,6 +466,7 @@
     }
 window.showCompanionTransition = showCompanionTransition;
 window.__pickUserExitLine = function () { try { return pickRandom(TRANSITION_LINES.userExit); } catch (e) { return '下次见……'; } };
+window.__pickTransLine = function (key) { try { return pickRandom(TRANSITION_LINES[key]); } catch (e) { return ''; } };
 
     // ─── 陪伴时长统计 ───────────────────────────────────────────────────────
     let _sessionStartTime = null;   // 进陪伴页时记录

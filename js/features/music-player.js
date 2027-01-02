@@ -51,7 +51,7 @@ var _mm = document.getElementById('music-modal'); if (_mm && typeof window.hideM
       yn._musicWired = true;
       yn.addEventListener('click', function () {
         ec.classList.remove('active');
-        if (typeof window.__endMusicSession === 'function') window.__endMusicSession();
+        if (typeof window.__endMusicSession === 'function') window.__endMusicSession();if (typeof window.__stopMusicForExit === 'function') window.__stopMusicForExit();
       });
     }
     var nn = document.getElementById('exit-confirm-no');
@@ -79,7 +79,13 @@ var _eb2 = document.getElementById('music-session-end'); if (_eb2) _eb2.style.di
   }
 }
 window.__endMusicSession = endMusicSession;
-window.__stopMusicForExit = function () { try { if (audio) { audio.pause(); audio.src=''; } } catch (e) {} try { currentId = null; wantPlay = false; } catch (e) {} try { if (typeof updatePlayerBar === 'function') updatePlayerBar(); } catch (e) {} };
+window.__stopMusicForExit = function () {
+  window.__musicExiting = true;
+  try { if (audio) { audio.onerror = null; audio.pause(); audio.src=''; } } catch (e) {}
+  try { currentId = null; wantPlay = false; } catch (e) {}
+  try { if (typeof updatePlayerBar === 'function') updatePlayerBar(); } catch (e) {}
+  setTimeout(function(){ window.__musicExiting = false; }, 500);
+}
 window.__musicSessionActive = function () { return !!musicSessionStart; };
 let cooldownAt = 0;        // TA 音乐请求冷却时间戳
 let reqData = null;        // 待确认的 TA 请求 {trackId}
@@ -1867,7 +1873,7 @@ return;
 if (m && m.neteaseId && !m._httpsRetried) {
 if (retryWithHttpsUrl(m)) return;
 }
-toast('播放失败：网络链接可能已失效，或该歌曲为VIP付费歌曲'); wantPlay = false; clearBgResume();
+if (!window.__musicExiting) toast('播放失败：网络链接可能已失效，或该歌曲为VIP付费歌曲'); wantPlay = false; clearBgResume();
 return;
 }
 try { el.muted = true; } catch (e) {}
@@ -2134,7 +2140,7 @@ if (audio) { audio.onerror = null; audio.onended = null; audio.onloadedmetadata 
 teardownAudio();
 resolveNeteaseDirectUrl(m, function (directUrl) {
 httpsRetrying = false;
-if (currentId !== m.id) { toast('播放失败：网络链接可能已失效，或该歌曲为VIP付费歌曲'); wantPlay = false; clearBgResume(); return; }
+if (currentId !== m.id) { if (!window.__musicExiting) toast('播放失败：网络链接可能已失效，或该歌曲为VIP付费歌曲'); wantPlay = false; clearBgResume(); return; }
 if (!wantPlay || callHoldPending) { teardownAudio(); try { syncPlayIcons(false); } catch (e) {} return; }
 audio = createAudio();
 try { audio.referrerPolicy = 'no-referrer'; } catch (e) {}
@@ -2255,7 +2261,7 @@ if (m && m.neteaseId && !httpsRetrying) {
 if (retryWithHttpsUrl(m)) return;
 }
 if (httpsRetrying) return; // 正在拉直链，等结果
-toast('播放失败：网络链接可能已失效，或该歌曲为VIP付费歌曲'); wantPlay = false; clearBgResume();
+if (!window.__musicExiting) toast('播放失败：网络链接可能已失效，或该歌曲为VIP付费歌曲'); wantPlay = false; clearBgResume();
 };
 el.onloadedmetadata = function () {
 if (el !== audio) return;
@@ -3368,6 +3374,7 @@ history.push({ id: 'smh_' + Date.now(), trackId: '', trackName: '', triggerType:
 if (history.length > 500) history = history.slice(-500);
 saveHistory(); renderHistory();
 taMusicSys('你拒绝了 ' + name + ' 的听歌邀请', true);
+try { if (typeof window.showCompanionTransition === 'function') window.showCompanionTransition(window.__pickTransLine ? window.__pickTransLine('partnerInviteReject') : '下次再见……'); } catch (e) {}
 });
 yesBtn.addEventListener('click', () => {
 document.getElementById('tc-mask').hidden = true;
@@ -3380,7 +3387,8 @@ try { toast('《' + trackName + '》已不在音乐库里，无法播放'); } ca
 return;
 }
 callHoldPlaying = false; callHoldPending = false; // #904a
-playTrack(trackId);startMusicSession('partner');
+playTrack(trackId);
+try { if (typeof window.showCompanionTransition === 'function') window.showCompanionTransition(window.__pickTransLine ? window.__pickTransLine('userInviteAccept') : '我来了……'); } catch (e) {}try { if (typeof window.showCompanionTransition === 'function') window.showCompanionTransition(window.__pickTransLine ? window.__pickTransLine('partnerInviteAccept') : '我在等你……'); } catch (e) {}startMusicSession('partner');
 addRecord(trackId, '接受了 TA 的听歌邀请');
 taMusicSys(switchNow
 ? '你接受了邀请，已切换到《' + trackName + '》'
@@ -3431,6 +3439,7 @@ if (roll < 0.6) { accept(say('音乐邀请TA·同意', ['一起听呀。', '放�
 if (roll < 0.85) {
 taMusicSay(say('音乐邀请TA·拒绝', ['这首现在不想听嘛。', '待会儿再听好不好？']));
 taMusicSys(name + ' 这次没答应，说待会儿再听《' + trackName + '》');
+try { if (typeof window.showCompanionTransition === 'function') window.showCompanionTransition(window.__pickTransLine ? window.__pickTransLine('partnerInviteReject') : '下次再见……'); } catch (e) {}
 return;
 }
 taMusicSay(say('音乐邀请TA·换一首', ['这首听腻啦，换一首嘛～', '换一首行不行？']));
@@ -3943,7 +3952,7 @@ _ov.innerHTML = '<div style="background:rgba(30,30,30,0.92);backdrop-filter:blur
 document.body.appendChild(_ov);
 _ov.querySelector('#mx-exit-cancel').addEventListener('click', function(){ _ov.remove(); var f5=document.getElementById('sm-float'); if (f5) f5.hidden=false; });
 _ov.querySelector('#mx-exit-ok').addEventListener('click', function(){ _ov.remove(); var f3=document.getElementById('sm-float'); if (f3) f3.hidden=true;try { if (typeof window.__stopMusicForExit === 'function') window.__stopMusicForExit(); } catch (e) {}
-if (typeof window.__endMusicSession === 'function') window.__endMusicSession(); }); }  }); }
+if (typeof window.__endMusicSession === 'function') window.__endMusicSession();if (typeof window.__stopMusicForExit === 'function') window.__stopMusicForExit(); }); }  }); }
   var mm = document.getElementById('music-modal');
   if (mm) { if (typeof window.showModal === 'function') window.showModal(mm); else mm.style.display = 'flex'; }
   try { if (typeof renderPage === 'function') renderPage(); } catch (e) {}
