@@ -3776,10 +3776,7 @@ if (m) setWidgetCover(m);
 });
 }
 window.__openMusicSettings = openSettings;
-window.__showMusicFloat = function () {
-  floatForceShow = !floatForceShow;
-  renderFloat();setTimeout(function(){ try { var sin=document.getElementById('sm-f-name-inner'); var sn=document.getElementById('sm-f-name'); if (sin && sn) { sin.classList.remove('scroll'); void sin.offsetWidth; if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } } catch(e){} }, 120);
-};
+window.__showMusicFloat = function () { floatForceShow = !floatForceShow; renderFloat(); setTimeout(function(){ try { var sin=document.getElementById('sm-f-name-inner'); var sn=document.getElementById('sm-f-name'); if (sin && sn) { sin.textContent = sin.textContent; sin.classList.remove('scroll'); void sin.offsetWidth; if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } } catch(e){} }, 30); };
 function bindWidget() {
 console.log('[DBG] bindWidget 执行了');
 const playBtn = document.getElementById('mw-play');
