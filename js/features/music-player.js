@@ -976,7 +976,7 @@ toDataUrl(saveStrFallback);
 const next = function () {
 if (idx >= list.length) { done(); return; }
 const file = list[idx++];
-if (library.some(m => m.name === file.name.replace(/\.[^.]+$/, '') && m.source === 'local')) {
+if (library.some(m => { var fn = file.name.replace(/\.[^.]+$/, ''); var d = fn.indexOf(' - '); var nm = d > 0 ? fn.slice(d + 3).trim() : fn; return m.name === nm && m.source === 'local'; })) {
   toast('「' + file.name.replace(/\.[^.]+$/, '') + '」已在音乐库，已跳过');
   next(); return;
 }
@@ -2859,7 +2859,7 @@ el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId 
 if (!el.hidden) clampFloatPos(); // #994：可见这一次确保位置在当前视口内
 applyFloatMin();
 if (!m) return;
-(function(){ var sn = document.getElementById('sm-f-name');console.log('[DBGseg] 进了 sm-f-name 段'); if (!sn) return; var sin = document.getElementById('sm-f-name-inner'); if (!sin) { sn.textContent = m.name || '未知歌曲'; return; } sin.textContent = m.name || '未知歌曲'; sin.classList.remove('scroll'); var _try = function(){ try { console.log('[DBGtry]', sin.scrollWidth, sn.clientWidth); if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } catch(e){} }; requestAnimationFrame(function(){ _try(); requestAnimationFrame(_try); }); setTimeout(_try, 10); setTimeout(_try, 60); setTimeout(_try, 300); })();
+(function(){ var sn = document.getElementById('sm-f-name');console.log('[DBGseg] 进了 sm-f-name 段'); if (!sn) return; var sin = document.getElementById('sm-f-name-inner'); if (!sin) { sn.textContent = m.name || '未知歌曲'; return; } sin.textContent = m.name || '未知歌曲'; sin.classList.remove('scroll'); var _try = function(){ try { if (sn.clientWidth === 0) { setTimeout(_try, 50); return; } if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } catch(e){} }; requestAnimationFrame(function(){ _try(); requestAnimationFrame(_try); }); setTimeout(_try, 10); setTimeout(_try, 60); setTimeout(_try, 300); })();
 const miniName = document.getElementById('sm-f-mini-name');
 if (miniName) {
   const inner = document.getElementById('sm-f-mini-name-inner');
