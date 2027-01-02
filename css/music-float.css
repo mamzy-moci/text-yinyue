@@ -502,3 +502,4 @@ background: var(--dark-hover);
 #sm-float:not(.min) .sm-f-name { line-height:22px; height:22px; display:flex; align-items:center; position:relative; top:-4px; }
 #sm-float:not(.min) .sm-f-expand,
 #sm-float:not(.min) .sm-f-collapse { height:22px; display:flex; align-items:center; justify-content:center; top:6px; }.sm-float.min .sm-f-mini-name { overflow:hidden !important; max-width:120px; }
+.sm-float.min .sm-f-mini-name { position:relative; overflow:hidden; }
