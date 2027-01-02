@@ -2859,7 +2859,7 @@ el.hidden = !(settings.floatEn && !floatClosed && (floatForceShow || (currentId 
 if (!el.hidden) clampFloatPos(); // #994：可见这一次确保位置在当前视口内
 applyFloatMin();
 if (!m) return;
-(function(){ var sn = document.getElementById('sm-f-name'); if (!sn) return; var sin = document.getElementById('sm-f-name-inner'); if (!sin) { sn.textContent = m.name || '未知歌曲'; return; } sin.textContent = m.name || '未知歌曲'; sin.classList.remove('scroll'); var _try = function(){ try { if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } catch(e){} }; requestAnimationFrame(function(){ _try(); requestAnimationFrame(_try); }); setTimeout(_try, 10); setTimeout(_try, 60); setTimeout(_try, 300); })();
+(function(){ var sn = document.getElementById('sm-f-name'); if (!sn) return; var sin = document.getElementById('sm-f-name-inner'); if (!sin) { sn.textContent = m.name || '未知歌曲'; return; } sin.textContent = m.name || '未知歌曲'; sin.classList.remove('scroll'); var _try = function(){ try { console.log('[DBGtry]', sin.scrollWidth, sn.clientWidth); if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } catch(e){} }; requestAnimationFrame(function(){ _try(); requestAnimationFrame(_try); }); setTimeout(_try, 10); setTimeout(_try, 60); setTimeout(_try, 300); })();
 const miniName = document.getElementById('sm-f-mini-name');
 if (miniName) {
   const inner = document.getElementById('sm-f-mini-name-inner');
@@ -3776,7 +3776,7 @@ if (m) setWidgetCover(m);
 });
 }
 window.__openMusicSettings = openSettings;
-window.__showMusicFloat = function () { floatForceShow = !floatForceShow; renderFloat(); setTimeout(function(){ try { var sin=document.getElementById('sm-f-name-inner'); var sn=document.getElementById('sm-f-name'); if (sin && sn) { sin.textContent = sin.textContent; sin.classList.remove('scroll'); void sin.offsetWidth; if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } } catch(e){} }, 30); };
+window.__showMusicFloat = function () { floatForceShow = !floatForceShow; renderFloat(); setTimeout(function(){ try { var sin=document.getElementById('sm-f-name-inner'); var sn=document.getElementById('sm-f-name'); if (sin && sn) { sin.textContent = sin.textContent; sin.classList.remove('scroll'); void sin.offsetWidth; console.log('[DBGtry]', sin.scrollWidth, sn.clientWidth); if (sin.scrollWidth > sn.clientWidth) sin.classList.add('scroll'); } } catch(e){} }, 30); };
 function bindWidget() {
 console.log('[DBG] bindWidget 执行了');
 const playBtn = document.getElementById('mw-play');
