@@ -294,8 +294,8 @@ display:flex; align-items:center; justify-content:center; padding:0; cursor:poin
 .sm-f-heart svg { width:15px; height:15px; }
 
 .sm-f-collapse {
-position:absolute; top:6px; right:6px;
-width:20px; height:20px; border:none; background:transparent; color:#999;
+position:absolute; top:5px; right:6px;
+width:20px; height:22px; border:none; background:transparent; color:#999;
 display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;
 border-radius:50%;
 }
@@ -452,7 +452,7 @@ background: var(--dark-hover);
 [data-theme="dark"] .sm-f-mini-expand:hover { background:var(--dark-hover); color:#ddd; }
 
 [data-theme="dark"] .sm-req-ico { background:var(--static-bg); color:#ccc; }
-.sm-f-expand { position:absolute; right:30px; top:6px; width:20px; height:20px; display:flex; align-items:center; justify-content:center; border:none; background:transparent; color:#999; cursor:pointer; border-radius:6px; }
+.sm-f-expand { position:absolute; right:30px; top:5px; width:20px; height:22px; display:flex; align-items:center; justify-content:center; border:none; background:transparent; color:#999; cursor:pointer; border-radius:6px; }
 .sm-f-expand:hover { background:rgba(0,0,0,.06); color:#555; }
 [data-theme="dark"] .sm-f-expand { color:#9a9a9a; }
 [data-theme="dark"] .sm-f-expand:hover { background:var(--dark-hover); color:#ddd; }
@@ -499,3 +499,6 @@ background: var(--dark-hover);
 .sm-float.min .sm-f-mini-name { justify-content:flex-start; }
 .sm-f-mini-name-inner { line-height:22px; }
 .sm-float.min .sm-f-mini > * { height:22px; display:flex; align-items:center; margin:0; padding:0; line-height:1; }
+#sm-float:not(.min) .sm-f-name { line-height:22px; height:22px; display:flex; align-items:center; }
+#sm-float:not(.min) .sm-f-expand,
+#sm-float:not(.min) .sm-f-collapse { height:22px; display:flex; align-items:center; justify-content:center; top:6px; }
